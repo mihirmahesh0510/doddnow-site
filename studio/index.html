@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Dodd Studio — Reporting Packs for Investment Managers</title>
+<title>Dodd Studio — Research & Reporting Automation for Investment Managers</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The quarterly reporting pack your allocators ask for, built from your own filings. Three business days. Every figure cited to its source.">
+<meta name="description" content="We automate the quarterly reporting, portfolio monitoring, and diligence workflows that eat your team's time. Every figure cited to its source. Three business days.">
 <link rel="canonical" href="https://doddnow.com/studio/">
 <style>
 :root {
@@ -65,17 +65,13 @@ h3 { font-size:1.1rem; }
 .btn-primary:hover { background:#5dd49a; border-color:#5dd49a; color:#050505; }
 .btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 
-/* Offers */
-.offers { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem; margin-top:2rem; }
-.offer { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1.5rem; position:relative; }
-.offer.popular { border-color:var(--accent-dim); }
-.offer .tag { font-size:0.7rem; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--accent); margin-bottom:0.75rem; }
-.offer h3 { font-size:1.1rem; margin-bottom:0.25rem; }
-.offer .price { font-size:2.5rem; font-weight:600; letter-spacing:-0.02em; margin-bottom:0.25rem; }
-.offer .period { font-size:0.9rem; color:var(--muted); margin-bottom:1.5rem; }
-.offer ul { margin:0; padding-left:1.25rem; font-size:0.95rem; }
-.offer li { margin:0.5rem 0; }
-.offer .cta { margin-top:1.5rem; width:100%; }
+/* Capabilities */
+.capabilities { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem; margin-top:2rem; }
+.capability { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1.5rem; }
+.capability h3 { font-size:1.05rem; margin-bottom:0.5rem; }
+.capability p { font-size:0.95rem; color:var(--muted-strong); margin:0 0 1rem; }
+.capability ul { margin:0; padding-left:1.25rem; font-size:0.9rem; }
+.capability li { margin:0.4rem 0; color:var(--fg); }
 
 /* Guarantee */
 .guarantee { text-align:center; background:var(--card); border:1px solid var(--accent-dim); border-radius:6px; padding:3rem 2rem; margin-top:2rem; }
@@ -89,6 +85,13 @@ h3 { font-size:1.1rem; }
 .cred p { font-size:0.9rem; color:var(--muted-strong); margin:0; }
 .dodd-line { margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--line); text-align:center; font-size:0.95rem; color:var(--muted); }
 .dodd-line a { font-weight:500; }
+
+/* Process */
+.process { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1.5rem; margin-top:2rem; }
+.step { text-align:center; padding:1rem; }
+.step-num { font-size:3rem; font-weight:600; color:var(--line); line-height:1; margin-bottom:0.5rem; }
+.step h3 { font-size:1rem; margin-bottom:0.5rem; }
+.step p { font-size:0.9rem; color:var(--muted); margin:0; }
 
 /* CTA section */
 .cta-section { text-align:center; padding-top:2rem; }
@@ -117,9 +120,9 @@ footer a:hover { color:var(--accent); }
 
 <!-- HERO -->
 <section class="section hero">
-<h1>The reporting pack your allocators ask for, built from your own filings.</h1>
-<p class="lead">Three business days. Every figure cited to its source page. For US and European managers, $250M–$2B AUM.</p>
-<a class="hero-cta" href="#start">Start a pilot →</a>
+<h1>We automate the reporting and research workflows that eat your team's time.</h1>
+<p class="lead">Quarterly allocator packs, portfolio monitoring, diligence memos — built from your data, every figure cited to its source, delivered in three business days.</p>
+<a class="hero-cta" href="#start">Start a conversation →</a>
 </section>
 
 <!-- THE PROOF -->
@@ -147,50 +150,98 @@ footer a:hover { color:var(--accent); }
 </div>
 </section>
 
-<!-- OFFERS -->
-<section class="section" id="offers">
-<h2>Three offers, priced</h2>
-<div class="offers">
-  <article class="offer">
-    <div class="tag">Project</div>
-    <h3>13F Portfolio X-Ray</h3>
-    <div class="price">$2,500</div>
-    <div class="period">Two quarters, one delivery</div>
+<!-- WHAT WE AUTOMATE -->
+<section class="section" id="capabilities">
+<h2>What we automate for you</h2>
+<p class="lead">Not a tool you learn. A workflow we run. You send the data; we return the finished artefact.</p>
+<div class="capabilities">
+  <article class="capability">
+    <h3>Quarterly Allocator Reporting Pack</h3>
+    <p>The full pack your LPs ask for: performance attribution, exposure breakdown, capital account summary, investor letter draft, DDQ response library.</p>
     <ul>
-      <li>Two consecutive 13Fs parsed and compared</li>
-      <li>Concentration, turnover, sector gaps</li>
-      <li>Every position change categorised</li>
-      <li>All figures cited to filing accession</li>
+      <li>Portfolio rebuilt from your internal data or 13F</li>
+      <li>Concentration, turnover, sector, factor exposure</li>
+      <li>Capital accounts reconciled to custodian</li>
+      <li>Every figure cited to source document/page</li>
     </ul>
-    <a class="btn btn-primary cta" href="#start">Order this</a>
   </article>
-  <article class="offer popular">
-    <div class="tag">Retainer</div>
-    <h3>Quarterly Reporting Pack</h3>
-    <div class="price">$5,500</div>
-    <div class="period">/ month · 3-month minimum</div>
+  <article class="capability">
+    <h3>Portfolio Monitoring & Exception Reporting</h3>
+    <p>Ongoing surveillance that flags what matters — not noise.</p>
     <ul>
-      <li>Quarterly portfolio rebuild from your data</li>
-      <li>Allocator-ready performance &amp; exposure pages</li>
-      <li>Investor letter draft + DDQ response library</li>
-      <li>Capital account summary, page-cited</li>
-      <li>Priority turnaround, named analyst of record</li>
+      <li>Position-level drift vs. policy limits</li>
+      <li>Covenant compliance (credit) / position limits (equity)</li>
+      <li>Maturity wall, PIK accrual, mark-to-market moves</li>
+      <li>Weekly or monthly cadence, your templates</li>
     </ul>
-    <a class="btn btn-primary cta" href="#start">Start retainer</a>
   </article>
-  <article class="offer">
-    <div class="tag">Project</div>
-    <h3>Data Room Memo</h3>
-    <div class="price">$2,500</div>
-    <div class="period">Per deal · 3 business days</div>
+  <article class="capability">
+    <h3>Diligence Memos & Data Room Extraction</h3>
+    <p>Red-flag memos from deal data rooms, delivered in 3 business days.</p>
     <ul>
-      <li>Diligence red-flag memo from your data room</li>
-      <li>Covenant, concentration, collateral, key-person flags</li>
+      <li>Key terms extracted: spread, covenants, collateral, amortisation</li>
+      <li>Concentration, sponsor quality, industry cyclicality flags</li>
+      <li>Comparable tranche analysis from your comps database</li>
       <li>Every claim page-cited to source document</li>
-      <li>Rush (48h): +40%</li>
     </ul>
-    <a class="btn btn-primary cta" href="#start">Order this</a>
   </article>
+  <article class="capability">
+    <h3>13F & Public Filing Analytics</h3>
+    <p>Turn mandatory filings into intelligence you'd otherwise build by hand.</p>
+    <ul>
+      <li>Quarter-over-quarter portfolio x-ray (concentration, turnover, changes)</li>
+      <li>Peer comparison: how your positioning differs from competitors</li>
+      <li>Sector/factor drift attribution</li>
+      <li>Allocator-ready tear sheets from public data</li>
+    </ul>
+  </article>
+  <article class="capability">
+    <h3>Credit Underwriting Support</h3>
+    <p>Accelerate the memo without cutting corners.</p>
+    <ul>
+      <li>Financial spreading from borrower packages → your template</li>
+      <li>Covenant test builds (actual vs. projected)</li>
+      <li>Sponsor & industry research summaries with citations</li>
+      <li>Comparable deal screening from your history</li>
+    </ul>
+  </article>
+  <article class="capability">
+    <h3>LP & Board Pack Production</h3>
+    <p>The quarterly deck that takes a week — done in days.</p>
+    <ul>
+      <li>Performance attribution, net/gross, since-inception</li>
+      <li>Portfolio composition, vintage analysis, key metrics</li>
+      <li>Market commentary tailored to your strategy</li>
+      <li>Version-controlled, review-ready, your branding</li>
+    </ul>
+  </article>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="process">
+<h2>How it works</h2>
+<div class="process">
+  <div class="step">
+    <div class="step-num">1</div>
+    <h3>Send the data</h3>
+    <p>13F, internal portfolio export, data room access, borrower package — whatever format you have.</p>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <h3>We build the pack</h3>
+    <p>Our agents extract, calculate, cross-reference, and format. Every figure traced to its source.</p>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <h3>You review & approve</h3>
+    <p>Three business days. You check the numbers against your source. One round of revisions included.</p>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <h3>Delivered & archived</h3>
+    <p>PDF + underlying data tables. Stored in your shared drive. Next quarter starts from the template.</p>
+  </div>
 </div>
 </section>
 
@@ -224,10 +275,10 @@ footer a:hover { color:var(--accent); }
 
 <!-- START / CTA -->
 <section class="section cta-section" id="start">
-<h2>Send one quarter's portfolio. Pack back in three business days.</h2>
-<p class="lead">$2,500 pilot, credited against the first month. No contact form — email or book directly.</p>
+<h2>Send one data set. See the pack in three business days.</h2>
+<p class="lead">Pilot engagements start at $2,500 (credited against a retainer). No contact form — email or book directly.</p>
 <div class="cta-row">
-  <a class="btn btn-primary" href="mailto:mihir@doddnow.com?subject=Dodd%20Studio%20pilot&body=I'd%20like%20to%20run%20a%20pilot.%20My%20fund%20is%20%5Bname%5D.%20We%20can%20share%20one%20quarter%27s%20portfolio%20data%20%2813F%20or%20internal%29.%20Preferred%20start%20date%3A%20%5Bdate%5D.">Email Mihir</a>
+  <a class="btn btn-primary" href="mailto:mihir@doddnow.com?subject=Dodd%20Studio%20pilot&body=I'd%20like%20to%20run%20a%20pilot.%20My%20firm%20is%20%5Bname%5D.%20We%20can%20share%20one%20data%20set%20%2813F%2C%20internal%20export%2C%20or%20data%20room%29.%20Preferred%20start%20date%3A%20%5Bdate%5D.">Email Mihir</a>
   <a class="btn" href="https://cal.com/mihirmahesh000/20min" target="_blank">Book 20 min</a>
 </div>
 </section>
