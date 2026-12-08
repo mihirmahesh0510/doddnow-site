@@ -1,0 +1,103 @@
+======================================================================
+13F PORTFOLIO X-RAY: Q2 2026 → Q3 2026
+======================================================================
+
+LIMITATIONS (read first)
+----------------------------------------------------------------------
+• 13F filings cover long US-listed equity positions only — no shorts, no cash,
+  no non-US equities, no fixed income, no derivatives.
+• Values are as-reported at quarter-end; market moves between filing date
+  and today are not reflected.
+• Share counts reflect voting authority; economic exposure may differ.
+• Sector classifications are not provided in the filing — any sector analysis
+  would require external mapping and is omitted here.
+
+PORTFOLIO SUMMARY
+----------------------------------------------------------------------
+Q2 2026: 50 positions, $884.6M
+Q3 2026: 51 positions, $889.6M
+Top-10 concentration (Q3 2026): 76.4%
+Estimated quarterly turnover: 18.5%
+  (sum of |$Δ| across all positions ÷ average portfolio value)
+
+POSITION CHANGES
+----------------------------------------------------------------------
+New positions:        4
+Exited positions:     3
+Added to:             22
+Trimmed:              25
+Unchanged:            0
+
+LARGEST ADDITIONS / NEW POSITIONS
+----------------------------------------------------------------------
+  NEW → ON HLDG AG (NAMEN AKT A) [H5919C104]
+      Q2 2026: $0 → Q3 2026: $22.5M
+
+  NEW → COPART INC (COM) [217204106]
+      Q2 2026: $0 → Q3 2026: $19.9M
+
+  ↑ OLIN CORP (COM PAR $1) [680665205]
+      Q2 2026: $42.7M → Q3 2026: $58.2M
+      Δ +36.4%  |  Δ shares: 2,153,826 → 3,757,328
+
+  ↑ COGNIZANT TECHNOLOGY SOLUTIO (CL A) [192446102]
+      Q2 2026: $14.6M → Q3 2026: $22.4M
+      Δ +52.9%  |  Δ shares: 377,991 → 389,628
+
+  ↑ NEWMONT CORP (COM) [651639106]
+      Q2 2026: $41.8M → Q3 2026: $47.8M
+      Δ +14.3%  |  Δ shares: 447,228 → 414,067
+
+LARGEST REDUCTIONS / EXITS
+----------------------------------------------------------------------
+  ↓ ALASKA AIR GROUP INC (COM) [011659109]
+      Q2 2026: $93.6M → Q3 2026: $70.8M
+      Δ -24.4%  |  Δ shares: 1,793,627 → 1,828,941
+
+  ↓ HF SINCLAIR CORP (COM) [403949100]
+      Q2 2026: $17.6M → Q3 2026: $4.9M
+      Δ -72.0%  |  Δ shares: 252,187 → 45,787
+
+  ↓ DECKERS OUTDOOR CORP (COM) [243537107]
+      Q2 2026: $66.5M → Q3 2026: $56.4M
+      Δ -15.3%  |  Δ shares: 670,199 → 721,729
+
+  → EXIT EXXON MOBIL CORP (COM) [30231G102]
+      Q2 2026: $7.8M → Q3 2026: $0
+
+  ↓ CUMMINS INC (COM) [231021106]
+      Q2 2026: $9.3M → Q3 2026: $3.5M
+      Δ -62.2%  |  Δ shares: 12,972 → 6,762
+
+TOP 10 HOLDINGS (Q3 2026)
+----------------------------------------------------------------------
+   1. BERKSHIRE HATHAWAY INC DEL (CL B NEW) [084670702]
+       $138.4M  (15.6%)  |  277,870 shares
+   2. BERKSHIRE HATHAWAY INC DEL (CL A) [084670108]
+       $89.6M  (10.1%)  |  120 shares
+   3. DOLLAR GEN CORP (COM) [256677105]
+       $75.7M  (8.5%)  |  632,824 shares
+   4. ALASKA AIR GROUP INC (COM) [011659109]
+       $70.8M  (8.0%)  |  1,828,941 shares
+   5. DOLLAR TREE INC (COM) [256746108]
+       $59.9M  (6.7%)  |  525,063 shares
+   6. OLIN CORP (COM PAR $1) [680665205]
+       $58.2M  (6.5%)  |  3,757,328 shares
+   7. DECKERS OUTDOOR CORP (COM) [243537107]
+       $56.4M  (6.3%)  |  721,729 shares
+   8. BUILDERS FIRSTSOURCE INC (COM) [12008R107]
+       $49.2M  (5.5%)  |  863,774 shares
+   9. NEWMONT CORP (COM) [651639106]
+       $47.8M  (5.4%)  |  414,067 shares
+  10. KINROSS GOLD CORP (COM) [496902404]
+       $33.7M  (3.8%)  |  1,399,244 shares
+
+SOURCE CITATIONS
+----------------------------------------------------------------------
+Q2 2026: SEC EDGAR accession 0001941040-26-000625, filed 2026-08-14
+      https://www.sec.gov/Archives/edgar/data/1115373/000194104026000625/infotable.xml
+Q3 2026: SEC EDGAR accession 0001941040-26-000836, filed 2026-11-16
+      https://www.sec.gov/Archives/edgar/data/1115373/000194104026000836/infotable.xml
+
+Every figure above traces to a <value> or <sshPrnamt> element in the cited XML.
+======================================================================
