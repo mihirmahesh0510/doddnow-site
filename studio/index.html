@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Dodd Studio — Research & Reporting Automation for Investment Managers</title>
+<title>Dodd Studio — Custom Research Workflows for Investment Managers</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="We automate quarterly allocator reporting, portfolio monitoring, and diligence workflows for emerging and mid-market investment managers. Every figure cited to its source. Three business days.">
+<meta name="description" content="We build custom research workflows on Dodd — the cited research terminal for US equities. Quarterly allocator packs, portfolio monitoring, diligence memos. Every figure cited to its source. Three business days.">
 <link rel="canonical" href="https://doddnow.com/studio/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Helvetica,Arial' font-weight='700' font-size='20' fill='%23F2F2F2'%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,19 +70,37 @@
   h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.15; letter-spacing: -0.02em; margin: 0; font-weight: 700; }
   .section-lead { max-width: 760px; margin: 0 auto 32px; color: #222; text-align: center; }
   
-  /* Samples */
-  .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
-  .sample-card { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 24px; transition: border-color 0.2s, box-shadow 0.2s; }
-  .sample-card:hover { border-color: var(--green); box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
-  .sample-tag { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 12px; }
-  .badge { display: inline-block; font: 500 11px 'IBM Plex Mono', monospace; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.02em; }
-  .badge-primary { background: var(--green); color: #050505; }
-  .badge-soft { background: var(--green-soft); color: var(--green); border: 1px solid var(--green); }
-  .sample-card h3 { font-size: 18px; margin: 0 0 6px; }
-  .sample-meta { font: 13px 'IBM Plex Mono', monospace; color: var(--muted); margin: 0 0 12px; }
-  .sample-desc { font-size: 15px; color: #222; margin: 0 0 16px; line-height: 1.6; }
-  .sample-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn-sm { padding: 8px 14px; font-size: 13px; }
+  /* Terminal Demo Section */
+  .terminal-demo { background: var(--panel); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); margin-top: 24px; }
+  .terminal-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; background: #0d0d0d; border-bottom: 1px solid #2d2d2d; }
+  .terminal-dots { display: flex; gap: 6px; }
+  .terminal-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .terminal-dot.red { background: #ff5f57; }
+  .terminal-dot.yellow { background: #ffbd2e; }
+  .terminal-dot.green { background: #28ca42; }
+  .terminal-title { font: 500 13px 'IBM Plex Mono', monospace; color: var(--panel-muted); }
+  .terminal-toolbar { display: flex; align-items: center; gap: 12px; padding: 12px 24px; background: #0d0d0d; border-bottom: 1px solid #2d2d2d; flex-wrap: wrap; }
+  .terminal-search { flex: 1; min-width: 300px; }
+  .terminal-search-input { width: 100%; background: #1a1a1a; border: 1px solid #2d2d2d; border-radius: 6px; padding: 10px 14px; font: 14px 'IBM Plex Mono', monospace; color: var(--panel-text); outline: none; }
+  .terminal-search-input:focus { border-color: var(--green); }
+  .terminal-search-input::placeholder { color: var(--panel-muted); }
+  .terminal-tabs { display: flex; gap: 4px; }
+  .terminal-tab { padding: 8px 16px; font: 500 13px 'IBM Plex Sans', sans-serif; color: var(--panel-muted); background: transparent; border: none; border-radius: 6px 6px 0 0; cursor: pointer; transition: all 0.15s; }
+  .terminal-tab.active { color: var(--panel-text); background: #1a1a1a; }
+  .terminal-tab:hover:not(.active) { color: var(--panel-text); }
+  .terminal-content { padding: 24px; max-height: 600px; overflow: auto; }
+  .terminal-panel { background: #0d0d0d; border-radius: 8px; padding: 20px; margin-bottom: 16px; border: 1px solid #2d2d2d; }
+  .terminal-panel h3 { font: 600 14px 'IBM Plex Sans', sans-serif; color: var(--green); margin: 0 0 12px; }
+  .terminal-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #2d2d2d; font: 13px 'IBM Plex Mono', monospace; }
+  .terminal-row:last-child { border-bottom: none; }
+  .terminal-label { color: var(--panel-muted); }
+  .terminal-value { color: var(--panel-text); font-weight: 500; }
+  .terminal-value.cited { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  .terminal-value.cited:hover { text-decoration: none; }
+  .terminal-badge { font: 500 11px 'IBM Plex Mono', monospace; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.02em; margin-left: 8px; }
+  .terminal-badge.green { background: var(--green); color: #050505; }
+  .terminal-badge.red { background: var(--red); color: #fff; }
+  .terminal-badge.blue { background: #1e88e5; color: #fff; }
   
   /* Capabilities */
   .capabilities { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
@@ -147,6 +165,8 @@
     .process::before { display: none; }
     .guarantee { padding: 32px 16px; }
     .footer-links { flex-direction: column; gap: 8px; }
+    .terminal-search { min-width: 100%; }
+    .terminal-toolbar { flex-direction: column; align-items: stretch; }
   }
   
   @media print {
@@ -161,8 +181,8 @@
 <div class="wrap">
   <a class="logo" href="/studio">Dodd Studio</a>
   <nav class="nav" aria-label="Main navigation">
-    <a href="#capabilities">What We Do</a>
-    <a href="#proof">Samples</a>
+    <a href="#capabilities">What We Build</a>
+    <a href="#terminal">The Terminal</a>
     <a href="#process">How It Works</a>
     <a href="#why">Why Us</a>
   </nav>
@@ -177,12 +197,12 @@
 <!-- HERO -->
 <section class="section hero" aria-labelledby="hero-title">
 <div class="wrap">
-  <div class="kicker">Research &amp; Reporting Automation</div>
-  <h1 id="hero-title">We automate the reporting and research workflows that eat your team's time.</h1>
-  <p class="lede">Quarterly allocator packs, portfolio monitoring, diligence memos — built from your data, every figure cited to its source, delivered in three business days.</p>
+  <div class="kicker">Custom Research Workflows</div>
+  <h1 id="hero-title">We build custom workflows on Dodd — the cited research terminal for US equities.</h1>
+  <p class="lede">Quarterly allocator packs, portfolio monitoring, diligence memos. Every figure cited to its source. Delivered in three business days.</p>
   <div class="hero-cta">
     <a class="btn btn-primary btn-lg" href="#start">Start a pilot</a>
-    <a class="btn btn-secondary btn-lg" href="#proof">View samples</a>
+    <a class="btn btn-secondary btn-lg" href="#terminal">See the terminal</a>
   </div>
 
   <div class="trust-bar" aria-label="Trust indicators">
@@ -194,46 +214,92 @@
 </div>
 </section>
 
-<!-- THE PROOF -->
-<section class="section" id="proof" aria-labelledby="proof-title">
+<!-- THE TERMINAL DEMO -->
+<section class="section" id="terminal" aria-labelledby="terminal-title">
 <div class="wrap">
   <div class="section-head">
     <div class="num">01</div>
-    <h2 id="proof-title">The proof</h2>
+    <h2 id="terminal-title">The terminal</h2>
   </div>
-  <p class="section-lead">Two samples built from public filings. Open either and check any number against the source.</p>
-  <div class="samples">
-    <article class="sample-card">
-      <div class="sample-tag"><span class="badge badge-primary">Live</span></div>
-      <h3>13F Portfolio X-Ray</h3>
-      <p class="sample-meta">Semper Augustus Investments · Q2→Q3 2026 · 51 positions · $889M</p>
-      <p class="sample-desc">Concentration, turnover, every position change — new, exited, added, trimmed — with share-level deltas. All figures cited to SEC filing accessions.</p>
-      <div class="sample-actions">
-        <a class="btn btn-primary btn-sm" href="13f_xray_sample.html" target="_blank" rel="noopener">View report</a>
-        <a class="btn btn-secondary btn-sm" href="13f_xray_report.txt" target="_blank" rel="noopener">Download .txt</a>
+  <p class="section-lead">Dodd reads SEC filings, estimates, prices, macro and news — then writes one answer where every sentence is cited. This is the engine. We build the workflows on top.</p>
+  
+  <div class="terminal-demo">
+    <div class="terminal-header">
+      <div class="terminal-dots">
+        <span class="terminal-dot red"></span>
+        <span class="terminal-dot yellow"></span>
+        <span class="terminal-dot green"></span>
       </div>
-    </article>
-    <article class="sample-card">
-      <div class="sample-tag"><span class="badge badge-soft">This week</span></div>
-      <h3>BDC Loan Portfolio Monitor</h3>
-      <p class="sample-meta">Public BDC 10-Q · ~80 portfolio companies · 1st/2nd lien, sub, PIK</p>
-      <p class="sample-desc">Maturity wall, concentration by borrower/sector, weighted spread, marks vs par, exception flags — every figure page-cited from the 10-Q.</p>
-      <div class="sample-actions">
-        <span class="btn btn-secondary btn-sm" style="opacity:0.5; cursor:not-allowed;">Available by 14 Dec</span>
+      <span class="terminal-title">doddnow.com — Research Terminal</span>
+      <div style="width: 72px;"></div>
+    </div>
+    <div class="terminal-toolbar">
+      <div class="terminal-search">
+        <input class="terminal-search-input" type="text" placeholder="Try: \"Microsoft revenue growth vs peers with citations\" or \"AAPL insider trades last 90 days\"" readonly aria-label="Terminal search (demo)">
       </div>
-    </article>
+      <div class="terminal-tabs">
+        <button class="terminal-tab active" data-tab="answer">Answer</button>
+        <button class="terminal-tab" data-tab="sources">Sources</button>
+        <button class="terminal-tab" data-tab="financials">Financials</button>
+        <button class="terminal-tab" data-tab="ownership">Ownership</button>
+        <button class="terminal-tab" data-tab="screener">Screener</button>
+      </div>
+    </div>
+    <div class="terminal-content">
+      <div class="terminal-panel" id="tab-answer">
+        <h3>Answer</h3>
+        <div class="terminal-row"><span class="terminal-label">Query:</span> <span class="terminal-value">"Microsoft revenue growth vs peers with citations"</span></div>
+        <div class="terminal-row"><span class="terminal-label">FY26 Revenue:</span> <span class="terminal-value cited">$245.1B</span> <span class="terminal-badge green">10-K</span></div>
+        <div class="terminal-row"><span class="terminal-label">YoY Growth:</span> <span class="terminal-value cited">+15.7%</span> <span class="terminal-badge green">10-K</span></div>
+        <div class="terminal-row"><span class="terminal-label">5-yr CAGR:</span> <span class="terminal-value cited">+14.2%</span> <span class="terminal-badge green">10-K</span></div>
+        <div class="terminal-row"><span class="terminal-label">Peer median (5-yr):</span> <span class="terminal-value cited">+11.3%</span> <span class="terminal-badge blue">Screener</span></div>
+        <div class="terminal-row"><span class="terminal-label">Outperformance:</span> <span class="terminal-value cited">+2.9pp vs peers</span> <span class="terminal-badge blue">Computed</span></div>
+      </div>
+      <div class="terminal-panel" id="tab-sources" style="display:none;">
+        <h3>Sources</h3>
+        <div class="terminal-row"><span class="terminal-label">[1]</span> <span class="terminal-value">MSFT 10-K FY2026 — Income Statement</span></div>
+        <div class="terminal-row"><span class="terminal-label">[2]</span> <span class="terminal-value">MSFT 10-K FY2025 — Revenue by Segment</span></div>
+        <div class="terminal-row"><span class="terminal-label">[3]</span> <span class="terminal-value">S&P 500 Software peers — 5-yr revenue CAGR (Screener)</span></div>
+        <div class="terminal-row"><span class="terminal-label">[4]</span> <span class="terminal-value">Yahoo Finance — Consensus estimates FY27</span></div>
+      </div>
+      <div class="terminal-panel" id="tab-financials" style="display:none;">
+        <h3>Financials</h3>
+        <div class="terminal-row"><span class="terminal-label">Revenue (TTM):</span> <span class="terminal-value cited">$245.1B</span></div>
+        <div class="terminal-row"><span class="terminal-label">Operating Income:</span> <span class="terminal-value cited">$109.4B</span></div>
+        <div class="terminal-row"><span class="terminal-label">Net Income:</span> <span class="terminal-value cited">$88.1B</span></div>
+        <div class="terminal-row"><span class="terminal-label">FCF Margin:</span> <span class="terminal-value cited">31.2%</span></div>
+        <div class="terminal-row"><span class="terminal-label">ROIC:</span> <span class="terminal-value cited">34.7%</span></div>
+        <div class="terminal-row"><span class="terminal-label">Net Cash:</span> <span class="terminal-value cited">$61.3B</span></div>
+      </div>
+      <div class="terminal-panel" id="tab-ownership" style="display:none;">
+        <h3>Ownership</h3>
+        <div class="terminal-row"><span class="terminal-label">Institutional %:</span> <span class="terminal-value cited">71.2%</span> <span class="terminal-badge green">13F</span></div>
+        <div class="terminal-row"><span class="terminal-label">Top 10 holders:</span> <span class="terminal-value cited">28.4%</span> <span class="terminal-badge green">13F</span></div>
+        <div class="terminal-row"><span class="terminal-label">Insider ownership:</span> <span class="terminal-value cited">0.05%</span> <span class="terminal-badge green">Form 4</span></div>
+        <div class="terminal-row"><span class="terminal-label">Recent insider buys:</span> <span class="terminal-value cited">3 (90 days)</span> <span class="terminal-badge green">Form 4</span></div>
+      </div>
+      <div class="terminal-panel" id="tab-screener" style="display:none;">
+        <h3>Screener</h3>
+        <div class="terminal-row"><span class="terminal-label">Condition 1:</span> <span class="terminal-value">ROIC > 15%</span></div>
+        <div class="terminal-row"><span class="terminal-label">Condition 2:</span> <span class="terminal-value">5-yr Revenue CAGR > 7%</span></div>
+        <div class="terminal-row"><span class="terminal-label">Condition 3:</span> <span class="terminal-value">FCF Margin > 10%</span></div>
+        <div class="terminal-row"><span class="terminal-label">Condition 4:</span> <span class="terminal-value">Net Cash > 0</span></div>
+        <div class="terminal-row"><span class="terminal-label">Results:</span> <span class="terminal-value cited">54 / 500</span> <span class="terminal-badge blue">Screener</span></div>
+      </div>
+    </div>
   </div>
+  <p style="text-align:center; margin-top:16px; color:var(--muted); font-size:14px;">This is a static demo. The live terminal at <a href="https://doddnow.com" target="_blank" rel="noopener">doddnow.com</a> answers any query with cited sources.</p>
 </div>
 </section>
 
-<!-- WHAT WE AUTOMATE -->
+<!-- WHAT WE BUILD -->
 <section class="section" id="capabilities" aria-labelledby="capabilities-title">
 <div class="wrap">
   <div class="section-head">
     <div class="num">02</div>
-    <h2 id="capabilities-title">What we automate for you</h2>
+    <h2 id="capabilities-title">What we build for you</h2>
   </div>
-  <p class="section-lead">Not a tool you learn. A workflow we run. You send the data; we return the finished artefact.</p>
+  <p class="section-lead">Dodd is the engine. We build the workflows that turn it into your quarterly deliverables.</p>
   <div class="capabilities">
     <article class="capability">
       <div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
@@ -321,8 +387,8 @@
     </div>
     <div class="step" role="listitem">
       <div class="step-num" aria-hidden="true">2</div>
-      <h3>We build the pack</h3>
-      <p>Our agents extract, calculate, cross-reference, and format. Every figure traced to its source.</p>
+      <h3>We build the workflow</h3>
+      <p>Dodd agents extract, calculate, cross-reference, and format. Every figure traced to its source.</p>
     </div>
     <div class="step" role="listitem">
       <div class="step-num" aria-hidden="true">3</div>
@@ -403,5 +469,20 @@
 </div>
 </footer>
 
+<script>
+(function() {
+  const tabs = document.querySelectorAll('.terminal-tab');
+  const panels = document.querySelectorAll('.terminal-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', function() {
+      const target = this.dataset.tab;
+      tabs.forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+      panels.forEach(p => p.style.display = 'none');
+      document.getElementById('tab-' + target).style.display = 'block';
+    });
+  });
+})();
+</script>
 </body>
 </html>
