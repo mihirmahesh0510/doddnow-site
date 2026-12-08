@@ -2,486 +2,513 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Dodd Studio — Custom Research Workflows for Investment Managers</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="We build custom research workflows on Dodd — the cited research terminal for US equities. Quarterly allocator packs, portfolio monitoring, diligence memos. Every figure cited to its source. Three business days.">
+<title>Dodd Studio · Custom research workflows, cited to the page</title>
+<meta name="description" content="Dodd Studio builds custom research workflows on Dodd, the cited research terminal for US equities: allocator reporting packs, portfolio monitoring, diligence memos. Every figure traced to its source. Three business days.">
 <link rel="canonical" href="https://doddnow.com/studio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dodd">
+<meta property="og:title" content="Dodd Studio · Your quarterly pack, cited to the page.">
+<meta property="og:description" content="Custom research workflows for investment managers, built on Dodd. Every figure traced to its source. Three business days.">
+<meta property="og:url" content="https://doddnow.com/studio/">
+<meta property="og:image" content="https://doddnow.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dodd Studio · Cited to the page.">
+<meta name="twitter:description" content="Custom research workflows for investment managers. Every figure cited. Three business days.">
+<meta name="twitter:image" content="https://doddnow.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Helvetica,Arial' font-weight='700' font-size='20' fill='%23F2F2F2'%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { 
-    --bg: #F2F2F2; 
-    --ink: #050505; 
-    --muted: #555555; 
-    --line: #CFCFCF; 
-    --green: #277A55; 
-    --green-soft: #e8f5ed;
-    --panel: #050505; 
-    --panel-text: #F2F2F2;
-    --panel-muted: #999;
-    --accent: #4cc38a;
-    --red: #B3261E;
-    --white: #fff;
+  /* Tokens: identical to doddnow.com */
+  :root {
+    --bg: #F2F2F2; --ink: #050505; --body: #333333; --muted: #555555; --dim: #828282; --faint: #A8A8A8;
+    --rule: #CFCFCF; --key: #DDDDDD; --dk-line: #242424; --dk-line2: #333333;
+    --green: #277A55; --green-dk: #4CC38A; --red-dk: #E5534B;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace; --sans: 'IBM Plex Sans', -apple-system, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 17px; line-height: 1.6; }
-  a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-  a:hover { text-decoration: none; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
-  
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } [data-marq] { animation: none !important; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--ink); text-underline-offset: 3px; }
+  a:hover { color: var(--muted); }
+  .shell { max-width: 1280px; margin: 0 auto; }
+  .pad { padding-left: 32px; padding-right: 32px; }
+  .kc { padding: 0 4px; background: var(--key); color: var(--ink); font-family: var(--mono); }
+  .sq { display: inline-block; width: 8px; height: 8px; background: var(--green); flex: none; }
+  .label { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.08em; }
+  .fig { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .grow { flex: 1; }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
   /* Header */
-  header { position: sticky; top: 0; z-index: 100; background: rgba(242,242,242,0.9); backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid var(--line); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-  .logo { font-weight: 700; font-size: 22px; text-decoration: none; letter-spacing: -0.01em; color: var(--ink); }
-  .logo:hover { text-decoration: none; }
-  .nav { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; }
-  .nav a { font: 500 14px 'IBM Plex Sans', sans-serif; color: var(--muted); transition: color 0.15s; }
-  .nav a:hover { color: var(--ink); text-decoration: none; }
-  .header-cta { display: flex; gap: 12px; align-items: center; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; font: 600 14px 'IBM Plex Sans', sans-serif; padding: 10px 16px; cursor: pointer; border-radius: 6px; text-decoration: none; border: 0; }
-  .btn-primary { background: var(--ink); color: var(--panel-text); }
-  .btn-primary:hover { background: #222; }
-  .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
-  .btn-secondary:hover { background: var(--ink); color: var(--panel-text); }
-  
+  .head { display: flex; align-items: center; gap: 20px; height: 64px; border-bottom: 1px solid var(--ink); background: var(--bg); position: sticky; top: 0; z-index: 5; }
+  .brand { font-weight: 700; font-size: 22px; letter-spacing: -0.03em; text-decoration: none; }
+  .brand:hover { color: var(--ink); }
+  /* TERMINAL | STUDIO switcher, mirrored on doddnow.com */
+  .switch { display: flex; flex: none; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; border: 1px solid var(--ink); }
+  .switch a, .switch span { padding: 2px 6px; text-decoration: none; }
+  .switch a:hover { background: var(--key); color: var(--ink); }
+  .switch [aria-current] { background: var(--ink); color: var(--bg); }
+  .nav { display: flex; gap: 2px; font-family: var(--mono); font-size: 12px; }
+  .nav a { display: flex; gap: 6px; align-items: center; padding: 4px 10px; text-decoration: none; text-transform: uppercase; }
+  .nav a:hover { background: var(--key); color: var(--ink); }
+  .nav a.on { background: var(--ink); color: var(--bg); }
+  .nav a.on .kc { background: var(--bg); color: var(--ink); }
+  .head-note { font-family: var(--mono); font-size: 12px; color: var(--muted); text-decoration: none; }
+  .btn-ink { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 6px 0 12px; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .btn-ink:hover { background: #222; color: var(--bg); }
+  .btn-ink .k { font-family: var(--mono); font-size: 10px; border: 1px solid var(--bg); padding: 0 3px; }
+
+  /* Tape */
+  .tape { display: flex; align-items: center; height: 32px; background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: 12px; overflow: hidden; }
+  .tape-lab { flex: none; display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 14px 0 32px; border-right: 1px solid var(--dk-line2); }
+  .tape-lab i { width: 7px; height: 7px; background: var(--green-dk); }
+  .tape-win { flex: 1; min-width: 0; overflow: hidden; }
+  .tape-run { display: flex; width: max-content; animation: doddMarq 60s linear infinite; }
+  .tape-run span { padding: 0 16px; border-right: 1px solid var(--dk-line2); white-space: nowrap; }
+  .tape-run em { font-style: normal; color: var(--dim); margin-right: 8px; }
+  @keyframes doddMarq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
   /* Hero */
-  .hero { text-align: center; padding: 80px 0 60px; }
-  .kicker { font: 500 13px 'IBM Plex Mono', monospace; color: var(--muted); margin: 0 0 16px; display: inline-flex; align-items: center; gap: 10px; }
-  .kicker::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--green); border-radius: 2px; }
-  h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 20px; font-weight: 700; max-width: 880px; margin-left: auto; margin-right: auto; }
-  .lede { max-width: 640px; font-size: 19px; color: #222; margin: 0 auto 32px; }
-  .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
-  .btn-lg { padding: 14px 24px; font-size: 16px; }
-  
-  /* Trust bar */
-  .trust-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); font: 13px 'IBM Plex Mono', monospace; color: var(--muted); }
-  .trust-item { display: flex; align-items: center; gap: 8px; }
-  .trust-icon { width: 16px; height: 16px; opacity: 0.6; }
-  
-  /* Section common */
-  .section { padding: 72px 0; border-top: 1px solid var(--line); }
-  .section:first-of-type { border-top: none; padding-top: 0; }
-  .section-head { display: grid; grid-template-columns: 56px 1fr; gap: 0 16px; align-items: baseline; max-width: 880px; margin: 0 auto 32px; text-align: center; }
-  .num { font: 600 14px 'IBM Plex Mono', monospace; color: var(--muted); }
-  h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.15; letter-spacing: -0.02em; margin: 0; font-weight: 700; }
-  .section-lead { max-width: 760px; margin: 0 auto 32px; color: #222; text-align: center; }
-  
-  /* Terminal Demo Section */
-  .terminal-demo { background: var(--panel); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); margin-top: 24px; }
-  .terminal-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; background: #0d0d0d; border-bottom: 1px solid #2d2d2d; }
-  .terminal-dots { display: flex; gap: 6px; }
-  .terminal-dot { width: 12px; height: 12px; border-radius: 50%; }
-  .terminal-dot.red { background: #ff5f57; }
-  .terminal-dot.yellow { background: #ffbd2e; }
-  .terminal-dot.green { background: #28ca42; }
-  .terminal-title { font: 500 13px 'IBM Plex Mono', monospace; color: var(--panel-muted); }
-  .terminal-toolbar { display: flex; align-items: center; gap: 12px; padding: 12px 24px; background: #0d0d0d; border-bottom: 1px solid #2d2d2d; flex-wrap: wrap; }
-  .terminal-search { flex: 1; min-width: 300px; }
-  .terminal-search-input { width: 100%; background: #1a1a1a; border: 1px solid #2d2d2d; border-radius: 6px; padding: 10px 14px; font: 14px 'IBM Plex Mono', monospace; color: var(--panel-text); outline: none; }
-  .terminal-search-input:focus { border-color: var(--green); }
-  .terminal-search-input::placeholder { color: var(--panel-muted); }
-  .terminal-tabs { display: flex; gap: 4px; }
-  .terminal-tab { padding: 8px 16px; font: 500 13px 'IBM Plex Sans', sans-serif; color: var(--panel-muted); background: transparent; border: none; border-radius: 6px 6px 0 0; cursor: pointer; transition: all 0.15s; }
-  .terminal-tab.active { color: var(--panel-text); background: #1a1a1a; }
-  .terminal-tab:hover:not(.active) { color: var(--panel-text); }
-  .terminal-content { padding: 24px; max-height: 600px; overflow: auto; }
-  .terminal-panel { background: #0d0d0d; border-radius: 8px; padding: 20px; margin-bottom: 16px; border: 1px solid #2d2d2d; }
-  .terminal-panel h3 { font: 600 14px 'IBM Plex Sans', sans-serif; color: var(--green); margin: 0 0 12px; }
-  .terminal-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #2d2d2d; font: 13px 'IBM Plex Mono', monospace; }
-  .terminal-row:last-child { border-bottom: none; }
-  .terminal-label { color: var(--panel-muted); }
-  .terminal-value { color: var(--panel-text); font-weight: 500; }
-  .terminal-value.cited { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
-  .terminal-value.cited:hover { text-decoration: none; }
-  .terminal-badge { font: 500 11px 'IBM Plex Mono', monospace; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.02em; margin-left: 8px; }
-  .terminal-badge.green { background: var(--green); color: #050505; }
-  .terminal-badge.red { background: var(--red); color: #fff; }
-  .terminal-badge.blue { background: #1e88e5; color: #fff; }
-  
-  /* Capabilities */
-  .capabilities { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-  .capability { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 24px; transition: border-color 0.2s; }
-  .capability:hover { border-color: var(--green); }
-  .cap-icon { width: 48px; height: 48px; border-radius: 10px; background: var(--green-soft); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; color: var(--green); }
-  .capability h3 { font-size: 18px; margin: 0 0 8px; }
-  .cap-desc { font-size: 15px; color: #222; margin: 0 0 16px; line-height: 1.6; }
-  .capability ul { margin: 0; padding-left: 20px; font-size: 14px; color: var(--ink); }
-  .capability li { margin: 8px 0; line-height: 1.55; }
-  
-  /* Process */
-  .process { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; margin-top: 32px; position: relative; }
-  .process::before { content: ""; position: absolute; top: 28px; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); z-index: 0; }
-  .step { text-align: center; padding: 16px 8px; position: relative; z-index: 1; }
-  .step-num { width: 56px; height: 56px; border-radius: 50%; background: var(--white); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font: 700 18px 'IBM Plex Mono', monospace; color: var(--green); box-shadow: 0 0 0 4px var(--bg); }
-  .step h3 { font-size: 16px; margin: 0 0 6px; }
-  .step p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.55; }
-  
-  /* Guarantee */
-  .guarantee { text-align: center; background: var(--panel); border: 1px solid var(--green); border-radius: 8px; padding: 48px 24px; margin-top: 24px; position: relative; overflow: hidden; }
-  .guarantee::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, var(--green-soft) 0%, transparent 70%); pointer-events: none; }
-  .guarantee h2 { color: var(--accent); margin: 0 0 12px; font-size: clamp(22px, 3.5vw, 30px); position: relative; line-height: 1.2; }
-  .guarantee p { font-size: clamp(18px, 2.5vw, 22px); font-weight: 500; max-width: 60ch; margin: 0 auto; position: relative; line-height: 1.3; color: var(--panel-text); }
-  
-  /* Credentials */
-  .credentials { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 32px; }
-  .cred { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 24px; transition: border-color 0.2s; }
-  .cred:hover { border-color: var(--green); }
-  .cred-period { font: 500 11px 'IBM Plex Mono', monospace; color: var(--green); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; display: block; }
-  .cred h3 { font-size: 18px; margin: 0 0 10px; }
-  .cred p { font-size: 14px; color: #222; margin: 0; line-height: 1.65; }
-  .dodd-line { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); text-align: center; font: 13px 'IBM Plex Mono', monospace; color: var(--muted); line-height: 1.7; }
-  .dodd-line a { font-weight: 500; color: var(--muted); }
-  .dodd-line a:hover { color: var(--ink); }
-  
-  /* CTA */
-  .cta-section { text-align: center; padding-top: 24px; }
-  .cta-section h2 { color: var(--ink); margin: 0 0 12px; }
-  .cta-lead { max-width: 600px; margin: 0 auto 24px; color: #222; text-align: center; }
-  .cta-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-  .cta-note { margin-top: 20px; font: 13px 'IBM Plex Mono', monospace; color: var(--muted); }
-  
+  .hero { position: relative; overflow: hidden; padding-top: 64px; padding-bottom: 44px; display: flex; flex-direction: column; gap: 36px; }
+  .ascii { position: absolute; top: 0; right: 0; bottom: 0; width: 72%; pointer-events: none; overflow: hidden; margin: 0; font: 13px/16px var(--mono); color: #BDBDBD; white-space: pre; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 60%); mask-image: linear-gradient(90deg, transparent 0%, #000 60%); }
+  .kicker { position: relative; display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; color: var(--body); }
+  h1 { position: relative; margin: 0; font-size: clamp(50px, 8.6vw, 128px); font-weight: 600; letter-spacing: -0.055em; line-height: 0.9; }
+  h1 .inv { display: inline-block; line-height: 1; margin-top: 0.08em; background: var(--ink); color: var(--bg); padding: 0 0.06em 0.04em; }
+  h1 .cite { display: inline-block; vertical-align: top; margin: 0.1em 0 0 0.12em; padding: 0.1em 0.3em; font-family: var(--mono); font-size: 0.13em; font-weight: 600; letter-spacing: 0; line-height: 1.2; border: 1px solid var(--ink); background: var(--bg); text-decoration: none; }
+  h1 .cite:hover { background: var(--ink); color: var(--bg); }
+  .hero-row { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 24px 56px; align-items: end; }
+  .lede { margin: 0; font-size: 19px; line-height: 1.55; color: var(--body); max-width: 56ch; text-wrap: pretty; }
+  .cmd { display: flex; align-items: stretch; height: 58px; border: 1px solid var(--ink); background: var(--bg); text-decoration: none; }
+  .cmd:hover { color: var(--ink); }
+  .cmd-p { display: flex; align-items: center; padding-left: 14px; font-family: var(--mono); font-size: 16px; }
+  .cmd-t { flex: 1; min-width: 0; display: block; align-self: center; padding: 0 12px; font-family: var(--mono); font-size: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cmd-go { display: flex; align-items: center; gap: 10px; padding: 0 18px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .cmd:hover .cmd-go { background: #222; }
+  .cmd-go small { font-family: var(--mono); font-size: 12px; }
+  .note { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .note a { color: var(--muted); }
+
+  /* Run panel (Fig. 1) */
+  .run-wrap { padding-bottom: 88px; display: flex; flex-direction: column; gap: 10px; }
+  .run { background: var(--ink); color: var(--bg); padding: 8px; display: flex; flex-direction: column; }
+  .run-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 12px; }
+  .run-bar strong { padding-right: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font: inherit; padding: 3px 9px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .chip:hover:not([aria-pressed="true"]) { background: var(--key); }
+  .replay { font: inherit; padding: 3px 6px; border: 0; background: none; color: var(--ink); cursor: pointer; }
+  .run-q { display: flex; align-items: baseline; gap: 12px; padding: 20px 16px; border-bottom: 1px solid var(--dk-line2); font-family: var(--mono); font-size: clamp(15px, 1.8vw, 20px); min-height: 30px; }
+  .run-q .p { color: var(--dim); }
+  .caret { display: inline-block; width: 0.55em; height: 1.05em; vertical-align: -0.18em; margin-left: 2px; background: var(--bg); }
+  .cols { display: flex; flex-wrap: wrap; gap: 1px; background: var(--dk-line2); }
+  .col { min-width: 0; background: var(--ink); display: flex; flex-direction: column; }
+  .col-a { flex: 1 1 280px; } .col-b { flex: 1.7 1 380px; min-height: 420px; } .col-c { flex: 1 1 280px; }
+  .col-h { display: flex; justify-content: space-between; gap: 8px; padding: 12px 14px; font-family: var(--mono); font-size: 11px; color: var(--dim); letter-spacing: 0.08em; border-bottom: 1px solid var(--dk-line); }
+  .lane { display: flex; flex-direction: column; gap: 6px; padding: 11px 14px; border-bottom: 1px solid var(--dk-line); }
+  .lane-top { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; }
+  .lane-top i { width: 7px; height: 7px; flex: none; background: var(--dk-line2); }
+  .lane-top b { font-weight: 600; color: var(--faint); }
+  .lane-top span { margin-left: auto; color: var(--dim); white-space: nowrap; }
+  .lane.done .lane-top i { background: var(--green-dk); } .lane.done .lane-top b { color: var(--bg); } .lane.done .lane-top span { color: var(--green-dk); }
+  .lane.busy .lane-top i { background: var(--bg); } .lane.busy .lane-top b { color: var(--bg); } .lane.busy .lane-top span { color: var(--bg); }
+  .lane-doc { font-family: var(--mono); font-size: 12px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lane-bar { height: 2px; background: var(--dk-line); } .lane-bar div { height: 2px; width: 0; background: var(--bg); transition: width .35s linear; }
+  .lane.done .lane-bar div { background: var(--green-dk); }
+  .sents { display: flex; flex-direction: column; gap: 16px; padding: 20px 20px 24px; }
+  .sent { display: flex; flex-direction: column; gap: 6px; }
+  .sent p { margin: 0; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.5; color: var(--bg); text-wrap: pretty; }
+  .sent.drop p { color: var(--dim); text-decoration: line-through; text-decoration-color: var(--red-dk); }
+  .sent .why { font-family: var(--mono); font-size: 11px; color: var(--red-dk); }
+  .cn { display: inline-block; margin-left: 5px; padding: 0 4px; font-family: var(--mono); font-size: 12px; line-height: 18px; vertical-align: 2px; border: 1px solid var(--bg); background: var(--ink); color: var(--bg); cursor: pointer; }
+  .cn[aria-pressed="true"], .cn:hover { background: var(--bg); color: var(--ink); }
+  .src { display: flex; flex-direction: column; gap: 14px; padding: 18px 16px; }
+  .src-meta { display: flex; flex-direction: column; gap: 4px; font-family: var(--mono); font-size: 12px; }
+  .src-meta .ag { color: var(--dim); } .src-meta .doc { font-family: var(--sans); font-size: 16px; font-weight: 600; color: var(--bg); } .src-meta .loc { color: var(--faint); }
+  .src blockquote { margin: 0; padding: 14px; border: 1px solid var(--dk-line2); font-size: 15px; line-height: 1.6; color: var(--faint); }
+  .src blockquote mark { background: var(--bg); color: var(--ink); padding: 1px 2px; }
+  .src .ok { font-family: var(--mono); font-size: 11px; color: var(--green-dk); }
+  .src-wait { padding: 18px 16px; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  .run-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--dk-line2); font-family: var(--mono); font-size: 11px; color: var(--faint); }
+  .run-foot > span:first-child { display: flex; gap: 8px; align-items: center; }
+  .run-foot i { width: 7px; height: 7px; background: var(--bg); }
+  .run-foot i.ok { background: var(--green-dk); }
+
+  /* Sections */
+  .sec { padding-top: 88px; padding-bottom: 88px; border-top: 1px solid var(--ink); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 32px 56px; }
+  .sec-intro { display: flex; flex-direction: column; gap: 16px; align-self: start; }
+  h2 { margin: 0; font-size: clamp(34px, 4.4vw, 52px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
+  .sec-intro p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--body); max-width: 48ch; }
+  .rows { display: flex; flex-direction: column; border-top: 1px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .row-k { font-family: var(--mono); font-size: 12px; padding: 1px 6px; background: var(--key); justify-self: start; font-weight: 600; }
+  .row-t { font-size: 19px; font-weight: 600; }
+  .row-d { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--body); }
+  .row-o { margin: 8px 0 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .day { display: grid; grid-template-columns: 72px 72px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .day-t { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+  /* Rules band */
+  .promise { padding-top: 72px; padding-bottom: 72px; background: var(--ink); color: var(--bg); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; }
+  .promise > div { display: flex; flex-direction: column; gap: 10px; }
+  .promise .label { color: var(--dim); }
+  .promise p { margin: 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+  .promise small { font-size: 15px; line-height: 1.5; color: var(--faint); }
+
+  /* FAQ */
+  details { border-bottom: 1px solid var(--rule); }
+  summary { list-style: none; display: grid; grid-template-columns: 1fr 24px; gap: 16px; padding: 18px 0; cursor: pointer; font-size: 18px; font-weight: 600; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-family: var(--mono); font-weight: 400; text-align: right; }
+  details[open] summary::after { content: "\2212"; }
+  details p { margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: var(--body); max-width: 64ch; }
+
+  /* Start */
+  .start { padding-top: 88px; padding-bottom: 96px; border-top: 1px solid var(--ink); display: flex; flex-direction: column; gap: 18px; }
+  .start-cmds { display: flex; flex-direction: column; gap: 8px; max-width: 880px; margin-top: 12px; }
+  .start-cmd { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; border: 1px solid var(--ink); font-family: var(--mono); font-size: 18px; text-decoration: none; }
+  .start-cmd b { font-weight: 600; }
+  .start-cmd .arg { color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .start-cmd .end { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .start-cmd.primary { background: var(--ink); color: var(--bg); }
+  .start-cmd.primary .arg, .start-cmd.primary .end { color: var(--faint); }
+  .start-cmd:hover { background: var(--key); color: var(--ink); }
+  .start-cmd.primary:hover { background: #222; color: var(--bg); }
+
   /* Footer */
-  footer { padding: 40px 0 24px; border-top: 1px solid var(--line); text-align: center; font: 12px 'IBM Plex Mono', monospace; color: var(--muted); }
-  footer a { color: var(--muted); text-decoration: underline; margin: 0 8px; }
-  footer a:hover { color: var(--ink); }
-  .footer-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 16px; }
-  
-  /* Responsive */
-  @media (max-width: 760px) {
-    .wrap { padding: 0 16px; }
-    header .wrap { height: 56px; }
-    .nav { display: none; }
-    .hero { padding: 48px 0 40px; }
-    .hero-cta { flex-direction: column; align-items: center; }
-    .hero-cta .btn { width: 100%; max-width: 300px; }
-    .trust-bar { gap: 16px; font-size: 12px; }
-    .section { padding: 48px 0; }
-    .section-head { grid-template-columns: 1fr; gap: 8px; }
-    .step-num { width: 48px; height: 48px; font-size: 16px; }
-    .process::before { display: none; }
-    .guarantee { padding: 32px 16px; }
-    .footer-links { flex-direction: column; gap: 8px; }
-    .terminal-search { min-width: 100%; }
-    .terminal-toolbar { flex-direction: column; align-items: stretch; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 32px; border-top: 1px solid var(--ink); font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .foot .keys { display: flex; gap: 14px; white-space: nowrap; }
+  .foot a { color: var(--muted); }
+  .foot .end { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+  @media (max-width: 860px) { .m-hide { display: none !important; } }
+  @media (max-width: 640px) {
+    body { overflow-x: clip; }
+    .pad { padding-left: 16px; padding-right: 16px; }
+    .head { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 10px; gap: 8px 12px; }
+    .nav { order: 3; width: 100%; justify-content: space-between; }
+    .nav a { padding: 6px 8px; }
+    .tape-lab { padding-left: 16px; }
+    .hero { padding-top: 40px; padding-bottom: 32px; gap: 24px; }
+    .ascii { width: 100%; opacity: .16; }
+    h1 { font-size: clamp(34px, 10.6vw, 56px); }
+    .cmd-t { font-size: 14px; } .cmd-go { padding: 0 14px; font-size: 14px; }
+    .sec, .start { padding-top: 56px; padding-bottom: 56px; }
+    .promise { padding-top: 48px; padding-bottom: 48px; gap: 24px; }
+    .row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .day { grid-template-columns: 44px 60px minmax(0, 1fr); gap: 10px; }
+    .start-cmd { font-size: 15px; flex-wrap: wrap; padding: 12px 14px; gap: 4px 10px; }
+    .start-cmd .end { margin-left: 0; width: 100%; }
+    .foot { justify-content: center; }
+    .run-q { padding: 16px 12px; }
   }
-  
-  @media print {
-    header, .hero-cta, .cta-section, footer { display: none; }
-    body { background: white; color: black; }
-  }
+  @media print { .head, .tape, .ascii, .start, .foot { display: none; } }
 </style>
 </head>
 <body>
+<div class="shell">
 
-<header>
-<div class="wrap">
-  <a class="logo" href="/studio">Dodd Studio</a>
-  <nav class="nav" aria-label="Main navigation">
-    <a href="#capabilities">What We Build</a>
-    <a href="#terminal">The Terminal</a>
-    <a href="#process">How It Works</a>
-    <a href="#why">Why Us</a>
+<header class="head pad">
+  <a class="brand" href="/">Dodd</a>
+  <nav class="switch" aria-label="Dodd products"><a href="/">TERMINAL</a><span aria-current="page">STUDIO</span></nav>
+  <nav class="nav" aria-label="Sections">
+    <a href="#run" data-k="1"><span class="kc">1</span>Sample</a>
+    <a href="#work" data-k="2"><span class="kc">2</span>Work</a>
+    <a href="#process" data-k="3"><span class="kc">3</span>Process</a>
+    <a href="#about" data-k="4"><span class="kc">4</span>About</a>
   </nav>
-  <div class="header-cta">
-    <a class="btn btn-secondary" href="mailto:mihir@doddnow.com?subject=Dodd%20Studio%20inquiry">Email</a>
-    <a class="btn btn-primary" href="https://cal.com/mihirmahesh000/20min" target="_blank" rel="noopener">Book 20 min</a>
-  </div>
-</div>
+  <span class="grow"></span>
+  <span class="head-note m-hide">3-DAY TURNAROUND</span>
+  <a class="btn-ink" href="https://cal.com/mihirmahesh000/20min" target="_blank" rel="noopener">Book 20 min<span class="k m-hide">B</span></a>
 </header>
 
+<div class="tape" aria-hidden="true">
+  <span class="tape-lab"><i></i>STUDIO LOG</span>
+  <div class="tape-win"><div class="tape-run" data-marq></div></div>
+</div>
+
 <main>
-<!-- HERO -->
-<section class="section hero" aria-labelledby="hero-title">
-<div class="wrap">
-  <div class="kicker">Custom Research Workflows</div>
-  <h1 id="hero-title">We build custom workflows on Dodd — the cited research terminal for US equities.</h1>
-  <p class="lede">Quarterly allocator packs, portfolio monitoring, diligence memos. Every figure cited to its source. Delivered in three business days.</p>
-  <div class="hero-cta">
-    <a class="btn btn-primary btn-lg" href="#start">Start a conversation</a>
-    <a class="btn btn-secondary btn-lg" href="#terminal">See the terminal</a>
+<section class="hero pad" aria-labelledby="hero-title">
+  <pre class="ascii" aria-hidden="true"></pre>
+  <span class="kicker"><span class="sq"></span>Dodd Studio · custom research workflows for investment managers</span>
+  <h1 id="hero-title">Your quarterly pack.<br>Built by agents.<br><span class="inv">Cited to the page.</span><a class="cite" href="#run" aria-label="See a sample run">[1]</a></h1>
+  <div class="hero-row">
+    <p class="lede">We build custom workflows on Dodd, the cited research terminal for US equities: allocator packs, portfolio monitoring, diligence memos. Send one data set. Get the deliverable in three business days, with every figure traced to the document it came from.</p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <a class="cmd" href="https://cal.com/mihirmahesh000/20min" target="_blank" rel="noopener">
+        <span class="cmd-p">›</span>
+        <span class="cmd-t">scope one workflow · 20 min</span>
+        <span class="cmd-go">Book a call<small>↵</small></span>
+      </a>
+      <span class="note">Or email <a href="mailto:mihir@doddnow.com?subject=Dodd%20Studio%20inquiry">mihir@doddnow.com</a> · scope and date agreed before any work starts</span>
+    </div>
   </div>
-
-  <div class="trust-bar" aria-label="Trust indicators">
-    <div class="trust-item"><svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Every figure source-cited</span></div>
-    <div class="trust-item"><svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><span>3 business day turnaround</span></div>
-    <div class="trust-item"><svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>First month credited if you continue</span></div>
-    <div class="trust-item"><svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>No long-term lock-in</span></div>
-  </div>
-</div>
 </section>
 
-<!-- THE TERMINAL DEMO -->
-<section class="section" id="terminal" aria-labelledby="terminal-title">
-<div class="wrap">
-  <div class="section-head">
-    <div class="num">01</div>
-    <h2 id="terminal-title">The terminal</h2>
+<section id="run" class="run-wrap pad" aria-label="Sample Studio run">
+  <div class="run">
+    <div class="run-bar">
+      <strong>DODD STUDIO › BUILD</strong>
+      <span class="chips" role="group" aria-label="Sample workflows" id="chips"></span>
+      <span class="grow"></span>
+      <button class="replay" type="button" id="replay">↻ Replay</button>
+    </div>
+    <div class="run-q"><span class="p">›</span><span style="min-width:0;"><span id="typed"></span><span class="caret" id="caret"></span></span></div>
+    <div class="cols">
+      <div class="col col-a">
+        <div class="col-h"><span>INPUTS</span><span id="agSum">0/5 READ</span></div>
+        <div id="lanes"></div>
+      </div>
+      <div class="col col-b">
+        <div class="col-h"><span>DELIVERABLE</span><span>EVERY FIGURE CITED</span></div>
+        <div class="sents" id="sents" aria-live="polite"></div>
+      </div>
+      <div class="col col-c">
+        <div class="col-h"><span>SOURCE</span><span id="srcId"></span></div>
+        <div id="src"><div class="src-wait">Waiting for the first citation…</div></div>
+      </div>
+    </div>
+    <div class="run-foot"><span><i id="stDot"></i><span id="status">Reading inputs</span></span><span>Sample run · illustrative data · fictional fund</span></div>
   </div>
-  <p class="section-lead">Dodd reads SEC filings, estimates, prices, macro and news — then writes one answer where every sentence is cited. This is the engine. We build the workflows on top.</p>
-  
-  <div class="terminal-demo">
-    <div class="terminal-header">
-      <div class="terminal-dots">
-        <span class="terminal-dot red"></span>
-        <span class="terminal-dot yellow"></span>
-        <span class="terminal-dot green"></span>
-      </div>
-      <span class="terminal-title">doddnow.com — Research Terminal</span>
-      <div style="width: 72px;"></div>
-    </div>
-    <div class="terminal-toolbar">
-      <div class="terminal-search">
-        <input class="terminal-search-input" type="text" placeholder="Try: \"Microsoft revenue growth vs peers with citations\" or \"AAPL insider trades last 90 days\"" readonly aria-label="Terminal search (demo)">
-      </div>
-      <div class="terminal-tabs">
-        <button class="terminal-tab active" data-tab="answer">Answer</button>
-        <button class="terminal-tab" data-tab="sources">Sources</button>
-        <button class="terminal-tab" data-tab="financials">Financials</button>
-        <button class="terminal-tab" data-tab="ownership">Ownership</button>
-        <button class="terminal-tab" data-tab="screener">Screener</button>
-      </div>
-    </div>
-    <div class="terminal-content">
-      <div class="terminal-panel" id="tab-answer">
-        <h3>Answer</h3>
-        <div class="terminal-row"><span class="terminal-label">Query:</span> <span class="terminal-value">"Microsoft revenue growth vs peers with citations"</span></div>
-        <div class="terminal-row"><span class="terminal-label">FY26 Revenue:</span> <span class="terminal-value cited">$245.1B</span> <span class="terminal-badge green">10-K</span></div>
-        <div class="terminal-row"><span class="terminal-label">YoY Growth:</span> <span class="terminal-value cited">+15.7%</span> <span class="terminal-badge green">10-K</span></div>
-        <div class="terminal-row"><span class="terminal-label">5-yr CAGR:</span> <span class="terminal-value cited">+14.2%</span> <span class="terminal-badge green">10-K</span></div>
-        <div class="terminal-row"><span class="terminal-label">Peer median (5-yr):</span> <span class="terminal-value cited">+11.3%</span> <span class="terminal-badge blue">Screener</span></div>
-        <div class="terminal-row"><span class="terminal-label">Outperformance:</span> <span class="terminal-value cited">+2.9pp vs peers</span> <span class="terminal-badge blue">Computed</span></div>
-      </div>
-      <div class="terminal-panel" id="tab-sources" style="display:none;">
-        <h3>Sources</h3>
-        <div class="terminal-row"><span class="terminal-label">[1]</span> <span class="terminal-value">MSFT 10-K FY2026 — Income Statement</span></div>
-        <div class="terminal-row"><span class="terminal-label">[2]</span> <span class="terminal-value">MSFT 10-K FY2025 — Revenue by Segment</span></div>
-        <div class="terminal-row"><span class="terminal-label">[3]</span> <span class="terminal-value">S&P 500 Software peers — 5-yr revenue CAGR (Screener)</span></div>
-        <div class="terminal-row"><span class="terminal-label">[4]</span> <span class="terminal-value">Yahoo Finance — Consensus estimates FY27</span></div>
-      </div>
-      <div class="terminal-panel" id="tab-financials" style="display:none;">
-        <h3>Financials</h3>
-        <div class="terminal-row"><span class="terminal-label">Revenue (TTM):</span> <span class="terminal-value cited">$245.1B</span></div>
-        <div class="terminal-row"><span class="terminal-label">Operating Income:</span> <span class="terminal-value cited">$109.4B</span></div>
-        <div class="terminal-row"><span class="terminal-label">Net Income:</span> <span class="terminal-value cited">$88.1B</span></div>
-        <div class="terminal-row"><span class="terminal-label">FCF Margin:</span> <span class="terminal-value cited">31.2%</span></div>
-        <div class="terminal-row"><span class="terminal-label">ROIC:</span> <span class="terminal-value cited">34.7%</span></div>
-        <div class="terminal-row"><span class="terminal-label">Net Cash:</span> <span class="terminal-value cited">$61.3B</span></div>
-      </div>
-      <div class="terminal-panel" id="tab-ownership" style="display:none;">
-        <h3>Ownership</h3>
-        <div class="terminal-row"><span class="terminal-label">Institutional %:</span> <span class="terminal-value cited">71.2%</span> <span class="terminal-badge green">13F</span></div>
-        <div class="terminal-row"><span class="terminal-label">Top 10 holders:</span> <span class="terminal-value cited">28.4%</span> <span class="terminal-badge green">13F</span></div>
-        <div class="terminal-row"><span class="terminal-label">Insider ownership:</span> <span class="terminal-value cited">0.05%</span> <span class="terminal-badge green">Form 4</span></div>
-        <div class="terminal-row"><span class="terminal-label">Recent insider buys:</span> <span class="terminal-value cited">3 (90 days)</span> <span class="terminal-badge green">Form 4</span></div>
-      </div>
-      <div class="terminal-panel" id="tab-screener" style="display:none;">
-        <h3>Screener</h3>
-        <div class="terminal-row"><span class="terminal-label">Condition 1:</span> <span class="terminal-value">ROIC > 15%</span></div>
-        <div class="terminal-row"><span class="terminal-label">Condition 2:</span> <span class="terminal-value">5-yr Revenue CAGR > 7%</span></div>
-        <div class="terminal-row"><span class="terminal-label">Condition 3:</span> <span class="terminal-value">FCF Margin > 10%</span></div>
-        <div class="terminal-row"><span class="terminal-label">Condition 4:</span> <span class="terminal-value">Net Cash > 0</span></div>
-        <div class="terminal-row"><span class="terminal-label">Results:</span> <span class="terminal-value cited">54 / 500</span> <span class="terminal-badge blue">Screener</span></div>
-      </div>
-    </div>
-  </div>
-  <p style="text-align:center; margin-top:16px; color:var(--muted); font-size:14px;">This is a static demo. The live terminal at <a href="https://doddnow.com" target="_blank" rel="noopener">doddnow.com</a> answers any query with cited sources.</p>
-</div>
+  <span class="fig">Fig. 1 · A Studio workflow. Click any [n] to open the passage behind it.</span>
 </section>
 
-<!-- WHAT WE BUILD -->
-<section class="section" id="capabilities" aria-labelledby="capabilities-title">
-<div class="wrap">
-  <div class="section-head">
-    <div class="num">02</div>
-    <h2 id="capabilities-title">What we build for you</h2>
+<section id="work" class="sec pad" aria-labelledby="work-title">
+  <div class="sec-intro">
+    <span class="label">§1 WHAT WE BUILD</span>
+    <h2 id="work-title">Six workflows, built on your templates.</h2>
+    <p>Dodd is the engine. We wire it to your data and your formats, then run it every quarter, week or deal. Each one ships as a PDF plus the tables behind it.</p>
   </div>
-  <p class="section-lead">Dodd is the engine. We build the workflows that turn it into your quarterly deliverables.</p>
-  <div class="capabilities">
-    <article class="capability">
-      <div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
-      <h3>Quarterly Allocator Reporting Pack</h3>
-      <p class="cap-desc">The full LP pack: performance attribution, exposure breakdown, capital account summary, investor letter draft, DDQ response library.</p>
-      <ul>
-        <li>Portfolio rebuilt from your internal data or 13F</li>
-        <li>Concentration, turnover, sector, factor exposure</li>
-        <li>Capital accounts reconciled to custodian/NAV</li>
-        <li>Every figure cited to source document and page</li>
-      </ul>
-    </article>
-    <article class="capability">
-      <div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
-      <h3>Portfolio Monitoring &amp; Exception Reporting</h3>
-      <p class="cap-desc">Ongoing surveillance that flags what matters — not noise. Weekly or monthly cadence on your templates.</p>
-      <ul>
-        <li>Position-level drift vs. policy limits</li>
-        <li>Covenant compliance (credit) / position limits (equity)</li>
-        <li>Maturity wall, PIK accrual, mark-to-market moves</li>
-        <li>Exception-only summaries so you read what matters</li>
-      </ul>
-    </article>
-    <article class="capability">
-      <div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6"/><path d="M12 6v6"/></svg></div>
-      <h3>Diligence Memos &amp; Data Room Extraction</h3>
-      <p class="cap-desc">Red-flag memos from deal data rooms, delivered in 3 business days. Every claim page-cited.</p>
-      <ul>
-        <li>Key terms: spread, covenants, collateral, amortisation</li>
-        <li>Concentration, sponsor quality, industry cyclicality flags</li>
-        <li>Comparable tranche analysis from your comps database</li>
-        <li>Every claim page-cited to source document</li>
-      </ul>
-    </article>
-    <article class="capability">
-      <div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
-      <h3>13F &amp; Public Filing Analytics</h3>
-      <p class="cap-desc">Turn mandatory filings into intelligence you'd otherwise build by hand.</p>
-      <ul>
-        <li>Quarter-over-quarter portfolio x-ray (concentration, turnover, changes)</li>
-        <li>Peer comparison: how your positioning differs from competitors</li>
-        <li>Sector/factor drift attribution</li>
-        <li>Allocator-ready tear sheets from public data</li>
-      </ul>
-    </article>
-    <article class="capability">
-      <div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><path d="M15 12a3 3 0 1 1-6 0"/></svg></div>
-      <h3>Credit Underwriting Support</h3>
-      <p class="cap-desc">Accelerate the memo without cutting corners. Built by someone who ran credit at Stripe and ANZ.</p>
-      <ul>
-        <li>Financial spreading from borrower packages → your template</li>
-        <li>Covenant test builds (actual vs. projected)</li>
-        <li>Sponsor &amp; industry research summaries with citations</li>
-        <li>Comparable deal screening from your history</li>
-      </ul>
-    </article>
-    <article class="capability">
-      <div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
-      <h3>LP &amp; Board Pack Production</h3>
-      <p class="cap-desc">The quarterly deck that takes a week — done in days. Version-controlled, review-ready, your branding.</p>
-      <ul>
-        <li>Performance attribution, net/gross, since-inception</li>
-        <li>Portfolio composition, vintage analysis, key metrics</li>
-        <li>Market commentary tailored to your strategy</li>
-        <li>Your template, your brand, your approval</li>
-      </ul>
-    </article>
+  <div class="rows">
+    <div class="row"><span class="row-k">PACK</span><div><div class="row-t">Quarterly allocator reporting pack</div><p class="row-d">Performance attribution, exposures, capital account summary, investor letter draft and a DDQ response library.</p><p class="row-o">Inputs: 13F or internal export, NAV statement · Quarterly</p></div></div>
+    <div class="row"><span class="row-k">MON</span><div><div class="row-t">Portfolio monitoring &amp; exception reports</div><p class="row-d">Drift against policy limits, covenant and position-limit tests, filings and news on names you hold. Exceptions only, so you read what matters.</p><p class="row-o">Inputs: positions, policy document · Weekly or monthly</p></div></div>
+    <div class="row"><span class="row-k">MEMO</span><div><div class="row-t">Diligence memos from the data room</div><p class="row-d">Key terms, covenants, concentration, sponsor and industry flags, comparable tranches. Every claim cited to a page.</p><p class="row-o">Inputs: data room access · Per deal, three business days</p></div></div>
+    <div class="row"><span class="row-k">13F</span><div><div class="row-t">13F &amp; public filing analytics</div><p class="row-d">Quarter-over-quarter portfolio x-ray: concentration, turnover, new and exited names, sector drift, and how your book differs from peers.</p><p class="row-o">Inputs: CIK numbers · Quarterly</p></div></div>
+    <div class="row"><span class="row-k">CREDIT</span><div><div class="row-t">Credit underwriting support</div><p class="row-d">Spreading borrower packages into your template, covenant tests on actual and projected numbers, sponsor and industry research with citations.</p><p class="row-o">Inputs: borrower package, your model · Per deal</p></div></div>
+    <div class="row"><span class="row-k">BOARD</span><div><div class="row-t">LP &amp; board pack production</div><p class="row-d">The quarterly deck that takes a week: attribution, composition, vintage analysis and market commentary, in your brand and version-controlled.</p><p class="row-o">Inputs: last quarter's deck, fund data · Quarterly</p></div></div>
   </div>
-</div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section class="section" id="process" aria-labelledby="process-title">
-<div class="wrap">
-  <div class="section-head">
-    <div class="num">03</div>
-    <h2 id="process-title">How it works</h2>
-  </div>
-  <p class="section-lead">Four steps. No platform to learn. No implementation project.</p>
-  <div class="process" role="list" aria-label="Four-step process">
-    <div class="step" role="listitem">
-      <div class="step-num" aria-hidden="true">1</div>
-      <h3>Send the data</h3>
-      <p>13F, internal portfolio export, data room access, borrower package — whatever format you have.</p>
-    </div>
-    <div class="step" role="listitem">
-      <div class="step-num" aria-hidden="true">2</div>
-      <h3>We build the workflow</h3>
-      <p>Dodd agents extract, calculate, cross-reference, and format. Every figure traced to its source.</p>
-    </div>
-    <div class="step" role="listitem">
-      <div class="step-num" aria-hidden="true">3</div>
-      <h3>You review &amp; approve</h3>
-      <p>Three business days. You check the numbers against your source. One round of revisions included.</p>
-    </div>
-    <div class="step" role="listitem">
-      <div class="step-num" aria-hidden="true">4</div>
-      <h3>Delivered &amp; archived</h3>
-      <p>PDF + underlying data tables. Stored in your shared drive. Next quarter starts from the template.</p>
-    </div>
-  </div>
-</div>
+<section class="promise pad" aria-label="Rules we work by">
+  <div><span class="label">RULE 1</span><p>Every figure has a source.</p><small>Each number links to the filing, statement or page it came from. Sentences Dodd can't cite are dropped before you see them.</small></div>
+  <div><span class="label">RULE 2</span><p>Miss the date, that month is free.</p><small>We agree the delivery date before work starts. If we're late, you don't pay for that month.</small></div>
+  <div><span class="label">RULE 3</span><p>No lock-in.</p><small>One revision round included. Your first month is credited if you continue. Stop any month.</small></div>
 </section>
 
-<!-- GUARANTEE -->
-<section class="section" aria-labelledby="guarantee-title">
-<div class="wrap">
-  <div class="guarantee" id="guarantee-title">
-    <h2>Every figure cited to its source page.<br>Miss the agreed date and that month is free.</h2>
+<section id="process" class="sec pad" aria-labelledby="process-title">
+  <div class="sec-intro">
+    <span class="label">§2 HOW IT WORKS</span>
+    <h2 id="process-title">One data set in. A cited pack out, in three business days.</h2>
+    <p>No platform to learn and no implementation project. You review the output, not the plumbing.</p>
   </div>
-</div>
+  <div class="rows">
+    <div class="day"><span class="day-t">Day 0</span><span class="row-k">SEND</span><div><div class="row-t">Send one data set</div><p class="row-d">A 13F, a portfolio export, data room access or a borrower package, in whatever format you have. We confirm scope, format and date on a 20-minute call.</p></div></div>
+    <div class="day"><span class="day-t">Day 1</span><span class="row-k">BUILD</span><div><div class="row-t">We build the workflow</div><p class="row-d">Dodd agents read each source, extract and compute, and map the output to your template.</p></div></div>
+    <div class="day"><span class="day-t">Day 2</span><span class="row-k">CHECK</span><div><div class="row-t">Every number is checked</div><p class="row-d">The analyst agent drops anything it can't cite. Then a person who has written credit memos and LP packs reads it line by line.</p></div></div>
+    <div class="day"><span class="day-t">Day 3</span><span class="row-k">SHIP</span><div><div class="row-t">You review and approve</div><p class="row-d">PDF plus the underlying tables, with source links. One round of revisions included.</p></div></div>
+    <div class="day"><span class="day-t">Next</span><span class="row-k">RERUN</span><div><div class="row-t">It runs again next period</div><p class="row-d">The workflow is saved. Next quarter, week or deal starts from your approved template, not a blank page.</p></div></div>
+  </div>
 </section>
 
-<!-- WHY US -->
-<section class="section" id="why" aria-labelledby="why-title">
-<div class="wrap">
-  <div class="section-head">
-    <div class="num">04</div>
-    <h2 id="why-title">Why us</h2>
+<section id="about" class="sec pad" aria-labelledby="about-title">
+  <div class="sec-intro">
+    <span class="label">§3 WHO BUILDS IT</span>
+    <h2 id="about-title">Built by someone who has done the work by hand.</h2>
+    <p>Credit committees, LP packs and earnings memos, before any of it was automated. We built <a href="https://doddnow.com/">Dodd</a> because we wanted every number to come with its source.</p>
   </div>
-  <p class="section-lead">The work isn't theoretical. It's what we've done inside the firms you compete with.</p>
-  <div class="credentials">
-    <article class="cred">
-      <span class="cred-period">2022–2024</span>
-      <h3>Stripe — Credit Risk &amp; Underwriting</h3>
-      <p>SME &amp; enterprise credit underwriting across North America &amp; EMEA. Built the LLM underwriting agent that cut turnaround from ~3 hours to 1. Designed eval frameworks (Braintrust, Arize, LangSmith) enforcing source-grounding and citation accuracy.</p>
-    </article>
-    <article class="cred">
-      <span class="cred-period">2020–2022</span>
-      <h3>ANZ — Corporate &amp; SME Credit</h3>
-      <p>Stress testing, model validation, portfolio monitoring. Produced credit memos and sector analyses for senior credit committees. Ran the monthly portfolio review cycle end-to-end.</p>
-    </article>
-    <article class="cred">
-      <span class="cred-period">2019–2020</span>
-      <h3>Das Capital — Equity Research</h3>
-      <p>DCF, comps, earnings summaries, investment theses for US small/mid-caps. Wrote the memos analysts send to portfolio managers. Built the quarterly earnings pack template the desk still uses.</p>
-    </article>
+  <div class="rows">
+    <div class="day"><span class="day-t">22–24</span><span class="row-k">STRIPE</span><div><div class="row-t">Credit risk &amp; underwriting</div><p class="row-d">SME and enterprise underwriting across North America and EMEA. Built the LLM underwriting agent that cut turnaround from about three hours to one, with evals that enforced source-grounding and citation accuracy.</p></div></div>
+    <div class="day"><span class="day-t">20–22</span><span class="row-k">ANZ</span><div><div class="row-t">Corporate &amp; SME credit</div><p class="row-d">Stress testing, model validation and portfolio monitoring. Wrote credit memos and sector analyses for senior credit committees and ran the monthly portfolio review end to end.</p></div></div>
+    <div class="day"><span class="day-t">19–20</span><span class="row-k">DAS</span><div><div class="row-t">Equity research, Das Capital</div><p class="row-d">DCFs, comps, earnings summaries and theses on US small and mid caps. Built the quarterly earnings pack template the desk still uses.</p></div></div>
   </div>
-  <p class="dodd-line">We built <a href="https://doddnow.com" target="_blank" rel="noopener">Dodd</a>, a cited research terminal for US equities. This is the work we do by hand.</p>
-</div>
 </section>
 
-<!-- CTA / START -->
-<section class="section cta-section" id="start" aria-labelledby="start-title">
-<div class="wrap">
+<section id="faq" class="sec pad" aria-labelledby="faq-title">
+  <div class="sec-intro">
+    <span class="label">§4 QUESTIONS</span>
+    <h2 id="faq-title">Before you send anything.</h2>
+  </div>
+  <div class="rows">
+    <details><summary>What does it cost?</summary><p>Each workflow is scoped and quoted on the first call, before any work starts. Recurring workflows are billed monthly, your first month is credited if you continue, and you can stop any month.</p></details>
+    <details><summary>What do you need from us?</summary><p>One data set and your current template, if you have one. If you don't, we start from public filings (13F, 10-K, 10-Q) and build the template with you.</p></details>
+    <details><summary>What if a figure is wrong?</summary><p>Every figure links to its source, so you can check any number in one click. Tell us and we correct it in the revision round, and fix the workflow so it doesn't recur.</p></details>
+    <details><summary>How is our data handled?</summary><p>We only use what you send for your deliverable. We'll walk through storage, access and deletion on the scoping call and can work within your NDA and data-room rules.</p></details>
+    <details><summary>Is this investment advice?</summary><p>No. We produce research and reporting from your data and public sources. Investment decisions stay with you.</p></details>
+    <details><summary>Why not just use the terminal?</summary><p>You can: <a href="https://doddnow.com/">Dodd</a> is in free beta. Studio is for teams who want the finished deliverable on their template every period, without building the workflow themselves.</p></details>
+  </div>
+</section>
+
+<section id="start" class="start pad" aria-labelledby="start-title">
+  <span class="label">§5 START</span>
   <h2 id="start-title">Send one data set. See the pack in three business days.</h2>
-  <p class="cta-lead">No contact form — email or book directly. We'll confirm scope and timeline before any work starts.</p>
-  <div class="cta-row">
-    <a class="btn btn-primary btn-lg" href="mailto:mihir@doddnow.com?subject=Dodd%20Studio%20inquiry&body=I'd%20like%20to%20discuss%20a%20project.%20My%20firm%20is%20%5Bname%5D.%20We%20can%20share%20one%20data%20set%20%2813F%2C%20internal%20export%2C%20or%20data%20room%29.%20Preferred%20start%20date%3A%20%5Bdate%5D.">Email Mihir</a>
-    <a class="btn btn-secondary btn-lg" href="https://cal.com/mihirmahesh000/20min" target="_blank" rel="noopener">Book 20 min</a>
+  <div class="start-cmds">
+    <a class="start-cmd primary" href="https://cal.com/mihirmahesh000/20min" target="_blank" rel="noopener"><b>› BOOK</b><span class="arg">20-minute scoping call</span><span class="end">B · cal.com ↗</span></a>
+    <a class="start-cmd" href="mailto:mihir@doddnow.com?subject=Dodd%20Studio%20inquiry&amp;body=Firm%3A%20%0AWorkflow%20(pack%20%2F%20monitoring%20%2F%20memo%20%2F%2013F%20%2F%20credit%20%2F%20board)%3A%20%0AData%20we%20can%20share%3A%20%0APreferred%20start%20date%3A%20" data-mail><b>› EMAIL</b><span class="arg">mihir@doddnow.com</span><span class="end">E</span></a>
   </div>
-  <p class="cta-note">We'll confirm scope, timeline, and the exact deliverable before any work starts.</p>
-</div>
+  <span class="note">We confirm scope, format and delivery date before any work starts.</span>
 </section>
-
 </main>
 
-<footer>
-<div class="wrap">
-  <div class="footer-links">
-    <a href="mailto:mihir@doddnow.com">mihir@doddnow.com</a>
-    <a href="https://doddnow.com" target="_blank" rel="noopener">doddnow.com</a>
-    <a href="https://doddnow.com/studio" target="_blank" rel="noopener">/studio</a>
-    <a href="https://cal.com/mihirmahesh000/20min" target="_blank" rel="noopener">Book a call</a>
-  </div>
-  <p>Dodd Studio · Every figure cited to its source page. Miss the agreed date and that month is free.</p>
-</div>
+<footer class="foot pad">
+  <span class="keys m-hide"><span><span class="kc">1–4</span> sections</span><span><span class="kc">B</span> book</span><span><span class="kc">E</span> email</span><a href="https://doddnow.com/">doddnow.com</a></span>
+  <span class="end">Dodd Studio · research service, not investment advice</span>
 </footer>
 
+</div>
+
 <script>
-(function() {
-  const tabs = document.querySelectorAll('.terminal-tab');
-  const panels = document.querySelectorAll('.terminal-panel');
-  tabs.forEach(tab => {
-    tab.addEventListener('click', function() {
-      const target = this.dataset.tab;
-      tabs.forEach(t => t.classList.remove('active'));
-      this.classList.add('active');
-      panels.forEach(p => p.style.display = 'none');
-      document.getElementById('tab-' + target).style.display = 'block';
-    });
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+
+  /* Tape */
+  var LOG = [
+    ['13F AGENT', 'rebuilt Q3 holdings · 38 positions'], ['ANALYST', 'dropped 1 unsupported sentence · LP letter'],
+    ['MONITOR', '2 policy exceptions flagged'], ['MEMO', 'data room read · 312 pages · 9 flags'],
+    ['PACK', 'attribution tables reconciled to NAV'], ['FILINGS AGENT', 'new 8-K on a held name'],
+    ['CREDIT', 'covenant headroom computed · 3 tests'], ['BOARD', 'deck v3 ready for review']
+  ];
+  var once = LOG.map(function (l) { return '<span><em>' + l[0] + '</em>' + l[1] + '</span>'; }).join('');
+  document.querySelector('.tape-run').innerHTML = once + once;
+
+  /* ASCII field, as on the doddnow.com hero */
+  var ascii = document.querySelector('.ascii');
+  var CH = '0123456789 .·%  ';
+  function field() {
+    var cols = Math.ceil(ascii.clientWidth / 7.8) || 90, rows = Math.ceil(ascii.clientHeight / 16) || 40, out = [];
+    for (var r = 0; r < rows; r++) { var line = ''; for (var c = 0; c < cols; c++) line += Math.random() < 0.45 ? CH[Math.floor(Math.random() * CH.length)] : ' '; out.push(line); }
+    ascii.textContent = out.join('\n');
+  }
+  field();
+  if (!reduce) setInterval(field, 1400);
+
+  /* Keyboard: same convention as doddnow.com, every key printed on screen */
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || e.target.isContentEditable) return;
+    var k = (e.key || '').toLowerCase();
+    var nav = document.querySelector('.nav a[data-k="' + k + '"]');
+    if (nav) { e.preventDefault(); location.hash = nav.getAttribute('href'); return; }
+    if (k === 'b') { e.preventDefault(); window.open('https://cal.com/mihirmahesh000/20min', '_blank', 'noopener'); }
+    if (k === 'e') { e.preventDefault(); location.href = document.querySelector('[data-mail]').href; }
   });
+
+  /* Active nav on scroll */
+  var navLinks = document.querySelectorAll('.nav a');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        each(navLinks, function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['run', 'work', 'process', 'about'].forEach(function (id) { io.observe($(id)); });
+  }
+
+  /* Fig. 1 sample runs: fictional fund, illustrative data */
+  var RUNS = [
+    { chip: 'Allocator pack', q: 'Build the Q3 allocator pack for Example Capital from its 13F and NAV statement',
+      lanes: [['13F AGENT', 'Form 13F-HR · Q3 2026', '38 POSITIONS'], ['NAV AGENT', 'Administrator statement · Sep 30', 'RECONCILED'], ['FILINGS AGENT', '10-Qs for 38 holdings', '112 FACTS'], ['MARKET AGENT', 'Daily closes · Q3', '64 DAYS'], ['ANALYST', 'Drafting LP letter section', '3 CITED · 1 DROPPED']],
+      sents: [['Top ten positions were 61% of the portfolio at quarter end, up from 57% in Q2.', [1]], ['Turnover was 14% by value: four new positions and two full exits.', [1]], ['The fund outperformed its peer group this quarter.', null], ['Net asset value reconciled to the administrator statement within 0.02%.', [2]]],
+      src: { 1: ['13F AGENT', 'Form 13F-HR · Q3 2026', 'Information table · 38 rows · Filed Nov 14', 'Information table, 38 entries. Top ten by reported value: ', '61.2% of total', ' (Q2: 57.4%).', 'Recomputed from the filed table'],
+             2: ['NAV AGENT', 'Administrator NAV statement', 'p.2 · Sep 30 2026', 'Closing net asset value of the Partnership: ', '$412.6 million', ', after fees and expenses.', 'Matches the cited text'] } },
+    { chip: 'Monitoring', q: 'Weekly exception report: Example Capital positions vs. investment policy limits',
+      lanes: [['POSITIONS', 'Portfolio export · Fri close', '41 LINES'], ['POLICY AGENT', 'Investment policy · 9 pages', '6 LIMITS'], ['MARKET AGENT', 'Daily closes · 5 days', '41 NAMES'], ['FILINGS AGENT', '8-K · Form 4 · 13D', '3 NEW'], ['ANALYST', 'Writing exceptions only', '3 CITED · 1 DROPPED']],
+      sents: [['Two positions are above the 8% single-issuer limit after Tuesday’s move.', [1, 2]], ['One holding filed an 8-K announcing its CFO’s departure.', [3]], ['Management is likely to cut guidance next quarter.', null], ['Every other limit is within policy. Nothing else needs attention.', [2]]],
+      src: { 1: ['MARKET AGENT', 'Daily closes', 'Tue close · 41 names', 'Position weights at Tuesday close: two issuers at ', '8.4% and 8.1% of NAV', '.', 'Recomputed from closes and share counts'],
+             2: ['POLICY AGENT', 'Investment policy statement', '§3.2 · p.4', '', 'No single issuer may exceed 8% of net asset value', ' measured at market value.', 'Matches the cited text'],
+             3: ['FILINGS AGENT', 'Form 8-K · Item 5.02', 'Filed Wed', 'On Tuesday, ', 'the Chief Financial Officer notified the Company of her resignation', ', effective at month end.', 'Matches the cited text'] } },
+    { chip: 'Diligence memo', q: 'Red-flag memo from the data room for a unitranche loan · 312 pages',
+      lanes: [['CREDIT AGENT', 'Credit agreement · 148 pages', '31 TERMS'], ['FINANCIALS', 'Quality of earnings report', '22 FACTS'], ['DOCS AGENT', 'Information memorandum', '17 FACTS'], ['NEWS AGENT', 'Sponsor and sector · 2 years', '9 STORIES'], ['ANALYST', 'Writing red flags', '3 CITED · 1 DROPPED']],
+      sents: [['The leverage covenant steps down to 4.50x in Q4 2027, leaving 0.4x of headroom on the sponsor case.', [1, 2]], ['The largest customer is 23% of revenue, and its contract renews in March 2027.', [3]], ['The sponsor has a strong record in this sector.', null], ['Add-backs are 18% of adjusted EBITDA, above the 10% level we flag.', [2]]],
+      src: { 1: ['CREDIT AGENT', 'Credit agreement', '§7.11 Financial covenants · p.84', 'Total Net Leverage Ratio as of the last day of any fiscal quarter ending after September 30, 2027 shall not exceed ', '4.50:1.00', '.', 'Matches the cited text'],
+             2: ['FINANCIALS', 'Quality of earnings report', 'EBITDA bridge · p.12', 'Management adjustments total $9.4m against adjusted EBITDA of $52.1m, ', 'or 18.0% of adjusted EBITDA', '.', 'Matches the cited text'],
+             3: ['DOCS AGENT', 'Information memorandum', 'Customer concentration · p.31', 'The largest customer represented ', '23% of FY26 revenue', '; the master agreement renews in March 2027.', 'Matches the cited text'] } }
+  ];
+
+  var cur = 0, timers = [], picked = null;
+  function clear() { timers.forEach(clearTimeout); timers = []; }
+  function later(fn, ms) { timers.push(setTimeout(fn, reduce ? 0 : ms)); }
+
+  var chips = $('chips');
+  RUNS.forEach(function (r, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = r.chip;
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () { start(i); });
+    chips.appendChild(b);
+  });
+
+  function showSrc(n) {
+    var s = RUNS[cur].src[n]; if (!s) return; picked = n;
+    $('srcId').textContent = '[' + n + ']';
+    $('src').innerHTML = '<div class="src"><div class="src-meta"><span class="ag">' + esc(s[0]) + '</span><span class="doc">' + esc(s[1]) + '</span><span class="loc">' + esc(s[2]) + '</span></div>' +
+      '<blockquote>“' + esc(s[3]) + '<mark>' + esc(s[4]) + '</mark>' + esc(s[5]) + '”</blockquote><span class="ok">✓ ' + esc(s[6]) + '</span></div>';
+    each(document.querySelectorAll('.cn'), function (c) { c.setAttribute('aria-pressed', String(c.dataset.n === String(n))); });
+  }
+
+  function start(i) {
+    clear(); cur = i; picked = null;
+    var r = RUNS[i];
+    each(chips.children, function (c, j) { c.setAttribute('aria-pressed', String(j === i)); });
+    $('lanes').innerHTML = r.lanes.map(function (l) {
+      return '<div class="lane"><div class="lane-top"><i></i><b>' + esc(l[0]) + '</b><span>QUEUED</span></div><span class="lane-doc">' + esc(l[1]) + '</span><div class="lane-bar"><div></div></div></div>';
+    }).join('');
+    $('sents').innerHTML = ''; $('srcId').textContent = '';
+    $('src').innerHTML = '<div class="src-wait">Waiting for the first citation…</div>';
+    $('agSum').textContent = '0/' + r.lanes.length + ' READ'; $('status').textContent = 'Reading inputs'; $('stDot').className = '';
+    $('caret').style.visibility = 'visible';
+
+    var typed = $('typed'), q = r.q, t;
+    typed.textContent = '';
+    if (reduce) typed.textContent = q;
+    else for (var c = 1; c <= q.length; c++) (function (c) { later(function () { typed.textContent = q.slice(0, c); }, c * 18); })(c);
+    t = q.length * 18 + 250;
+
+    var lanes = $('lanes').children;
+    r.lanes.forEach(function (l, k) {
+      later(function () { lanes[k].className = 'lane busy'; lanes[k].querySelector('.lane-top span').textContent = 'READING'; lanes[k].querySelector('.lane-bar div').style.width = '60%'; }, t + k * 380);
+      later(function () {
+        lanes[k].className = 'lane done'; lanes[k].querySelector('.lane-top span').textContent = '✓ ' + l[2]; lanes[k].querySelector('.lane-bar div').style.width = '100%';
+        $('agSum').textContent = (k + 1) + '/' + r.lanes.length + ' READ';
+      }, t + k * 380 + 600);
+    });
+    t += r.lanes.length * 380 + 700;
+    later(function () { $('status').textContent = 'Analyst writing and checking every number'; }, t);
+
+    r.sents.forEach(function (s, k) {
+      later(function () {
+        var d = document.createElement('div'); d.className = 'sent' + (s[1] ? '' : ' drop');
+        var cites = s[1] ? s[1].map(function (n) { return '<button type="button" class="cn" data-n="' + n + '" aria-pressed="false" aria-label="Open source ' + n + '">[' + n + ']</button>'; }).join('') : '';
+        d.innerHTML = '<p>' + esc(s[0]) + cites + '</p>' + (s[1] ? '' : '<span class="why">✕ DROPPED · no source supports this sentence</span>');
+        $('sents').appendChild(d);
+        if (s[1] && picked === null) showSrc(s[1][0]); else if (picked !== null) showSrc(picked);
+      }, t + k * 650);
+    });
+    t += r.sents.length * 650;
+    later(function () {
+      var cited = r.sents.filter(function (s) { return s[1]; }).length;
+      $('status').textContent = 'Ready for review · ' + cited + ' cited · ' + (r.sents.length - cited) + ' dropped';
+      $('stDot').className = 'ok'; $('caret').style.visibility = 'hidden';
+    }, t);
+  }
+
+  $('sents').addEventListener('click', function (e) { var b = e.target.closest('.cn'); if (b) showSrc(Number(b.dataset.n)); });
+  $('replay').addEventListener('click', function () { start(cur); });
+
+  /* Start the run when it scrolls into view (instantly with reduced motion) */
+  var started = false;
+  function go() { if (!started) { started = true; start(0); } }
+  if ('IntersectionObserver' in window && !reduce) {
+    var ro = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { go(); ro.disconnect(); } }, { threshold: 0.25 });
+    ro.observe($('run'));
+  } else go();
 })();
 </script>
 </body>
