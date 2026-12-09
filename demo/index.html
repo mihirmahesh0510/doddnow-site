@@ -3,132 +3,466 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dodd in 60 seconds</title>
-<meta name="description" content="Three screens from Dodd, a research terminal for small funds and independent advisers built on free SEC and government data. Every number links to the filing it came from.">
+<title>Dodd: research faster, keep the depth</title>
+<meta name="description" content="A walkthrough of Dodd, the research terminal and research agent for small funds and independent advisers: from discovery to decision to monitoring, with every number and sentence traced to its source.">
 <link rel="canonical" href="https://doddnow.com/demo/">
-<meta property="og:title" content="Dodd in 60 seconds">
-<meta property="og:description" content="A research terminal for small funds and independent advisers. Every number links to the filing it came from.">
-<meta property="og:image" content="https://doddnow.com/demo/demo-financials.jpg">
+<meta property="og:title" content="Dodd: research faster, keep the depth">
+<meta property="og:description" content="From discovery to decision to monitoring, with every number and sentence traced to its source.">
+<meta property="og:image" content="https://doddnow.com/demo/demo-agent.jpg">
 <meta property="og:url" content="https://doddnow.com/demo/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Helvetica,Arial' font-weight='700' font-size='20' fill='%23F2F2F2'%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #F2F2F2; --ink: #050505; --muted: #555555; --line: #CFCFCF; --green: #277A55; --panel: #050505; }
+  :root { --bg: #F2F2F2; --ink: #050505; --muted: #555555; --soft: #222; --line: #CFCFCF; --green: #277A55; --panel: #050505; }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
-  body { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 17px; line-height: 1.55; }
+  body { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 17px; line-height: 1.6; }
   a { color: inherit; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
-  header { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+  .mono, .kicker, .tag, figcaption, .note, nav.stages a { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+
+  header.top { position: sticky; top: 0; z-index: 5; background: rgba(242,242,242,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 16px; }
   .logo { font-weight: 700; font-size: 22px; text-decoration: none; letter-spacing: -0.01em; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #F2F2F2; border: 0; text-decoration: none;
-         font: 600 14px 'IBM Plex Sans', sans-serif; padding: 10px 14px; cursor: pointer; }
+  nav.stages { display: flex; gap: 4px; }
+  nav.stages a { font-size: 12px; text-decoration: none; padding: 6px 10px; border: 1px solid transparent; color: var(--muted); }
+  nav.stages a:hover { border-color: var(--line); color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #F2F2F2; border: 1px solid var(--ink); text-decoration: none;
+         font: 600 14px 'IBM Plex Sans', sans-serif; padding: 10px 14px; cursor: pointer; white-space: nowrap; }
+  .btn.ghost { background: transparent; color: var(--ink); }
   .btn:disabled { opacity: .6; cursor: default; }
-  .kicker { font: 500 13px 'IBM Plex Mono', monospace; color: var(--muted); margin: 56px 0 16px; }
+
+  .kicker { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
   .kicker::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--green); margin-right: 10px; }
-  h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 20px; font-weight: 700; }
-  .lede { max-width: 640px; font-size: 19px; color: #222; margin: 0 0 8px; }
-  .step { margin-top: 72px; }
-  .step-head { display: grid; grid-template-columns: 56px 1fr; gap: 0 8px; align-items: baseline; max-width: 760px; }
-  .num { font: 600 14px 'IBM Plex Mono', monospace; color: var(--muted); }
-  h2 { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 10px; font-weight: 700; }
-  .step p { margin: 0; color: #222; grid-column: 2; }
-  figure { margin: 24px 0 0; background: var(--panel); padding: 8px; }
+  .hero { padding: 64px 0 24px; }
+  h1 { font-size: clamp(42px, 7vw, 84px); line-height: 1.0; letter-spacing: -0.035em; margin: 0 0 24px; font-weight: 700; }
+  .lede { max-width: 720px; font-size: 20px; color: var(--soft); margin: 0 0 28px; }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .cta .note { margin-left: 6px; }
+
+  .flow { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--ink); margin: 48px 0 0; }
+  .flow a { display: block; padding: 18px 20px; text-decoration: none; border-right: 1px solid var(--ink); }
+  .flow a:last-child { border-right: 0; }
+  .flow b { display: block; font-size: 20px; letter-spacing: -0.01em; }
+  .flow span { display: block; color: var(--muted); font-size: 15px; }
+  .flow .tag { display: inline-block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+
+  section.band { padding: 88px 0 8px; }
+  .band-head { max-width: 780px; margin-bottom: 8px; }
+  h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 14px; font-weight: 700; }
+  .band-head p { margin: 0; font-size: 19px; color: var(--soft); }
+
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--ink); margin-top: 32px; }
+  .pillars div { padding: 18px 20px 4px 0; }
+  .pillars b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .pillars p { margin: 0; color: var(--soft); font-size: 16px; }
+
+  .feature { margin-top: 64px; display: grid; grid-template-columns: 300px 1fr; gap: 12px 40px; align-items: start; }
+  .feature .text { position: sticky; top: 76px; }
+  .tag { font-size: 12px; color: var(--muted); display: inline-block; border: 1px solid var(--line); padding: 2px 6px; margin-bottom: 10px; }
+  h3 { font-size: 24px; line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 10px; }
+  .feature p { margin: 0 0 12px; color: var(--soft); font-size: 16px; }
+  .helps { margin: 0; padding: 12px 0 0; border-top: 1px solid var(--line); list-style: none; }
+  .helps li { position: relative; padding-left: 18px; margin: 0 0 8px; font-size: 15.5px; color: var(--soft); }
+  .helps li::before { content: "→"; position: absolute; left: 0; color: var(--green); }
+  .helps-label { font: 600 12px 'IBM Plex Mono', monospace; color: var(--ink); letter-spacing: .04em; margin: 0 0 8px; }
+  figure { margin: 0; }
+  figure .frame { background: var(--panel); padding: 8px; }
   figure a { display: block; }
   figure img { display: block; width: 100%; height: auto; }
-  figcaption { font: 12px 'IBM Plex Mono', monospace; color: var(--muted); padding: 10px 0 0; }
-  .join { margin: 96px 0 40px; border-top: 1px solid var(--ink); padding-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-  .join h2 { margin-bottom: 12px; }
+  figcaption { font-size: 12px; color: var(--muted); padding: 10px 0 0; }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 36px; }
+  .card { border: 1px solid var(--ink); padding: 22px 24px; background: #fff; }
+  .card h3 { font-size: 21px; }
+  .card p { margin: 0 0 10px; color: var(--soft); font-size: 16px; }
+  .card .helps li { font-size: 15px; }
+
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); margin-top: 32px; }
+  .facts div { padding: 16px 16px 0 0; }
+  .facts b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .facts p { margin: 0; color: var(--soft); font-size: 15px; }
+
+  .join { margin: 96px 0 40px; border-top: 2px solid var(--ink); padding-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .join h2 { font-size: clamp(28px, 3.6vw, 40px); }
+  .join p { margin: 0 0 12px; color: var(--soft); }
   form { display: flex; flex-direction: column; gap: 12px; }
   .row { display: flex; border: 1px solid var(--ink); background: #fff; }
   .row span { font: 15px 'IBM Plex Mono', monospace; padding: 14px 0 14px 14px; color: var(--muted); }
   input[type=email] { flex: 1; min-width: 0; border: 0; outline: 0; font: 15px 'IBM Plex Mono', monospace; padding: 14px; background: transparent; }
-  .row .btn { padding: 0 18px; }
+  .row .btn { padding: 0 18px; border: 0; }
   .roles { display: flex; flex-wrap: wrap; gap: 8px; }
   .roles label { position: relative; font: 13px 'IBM Plex Mono', monospace; border: 1px solid var(--line); padding: 7px 10px; cursor: pointer; background: #fff; }
   .roles input { position: absolute; opacity: 0; pointer-events: none; }
   .roles label:has(input:checked) { border-color: var(--ink); background: var(--ink); color: #F2F2F2; }
   .roles label:has(input:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
+  .checkline { display: flex; gap: 8px; align-items: center; font: 13px 'IBM Plex Mono', monospace; color: var(--soft); }
   .hp { position: absolute; left: -9999px; }
-  .note { font: 12px 'IBM Plex Mono', monospace; color: var(--muted); margin: 0; }
+  .note { font-size: 12px; color: var(--muted); margin: 0; }
   .msg { font: 14px 'IBM Plex Mono', monospace; min-height: 20px; margin: 0; }
   .msg.err { color: #B3261E; } .msg.ok { color: var(--green); }
   footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line);
            padding: 16px 0 32px; font: 12px 'IBM Plex Mono', monospace; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .feature { grid-template-columns: 1fr; }
+    .feature .text { position: static; }
+    .facts { grid-template-columns: repeat(2, 1fr); }
+  }
   @media (max-width: 760px) {
     .wrap { padding: 0 16px; }
-    .join { grid-template-columns: 1fr; gap: 20px; }
-    .step-head { grid-template-columns: 1fr; }
-    .step p { grid-column: 1; }
-    figure { padding: 4px; }
+    nav.stages { display: none; }
+    .flow, .pillars, .cards, .join { grid-template-columns: 1fr; }
+    .flow a { border-right: 0; border-bottom: 1px solid var(--ink); }
+    .flow a:last-child { border-bottom: 0; }
+    .join { gap: 24px; }
+    figure .frame { padding: 4px; }
+    .hero { padding-top: 40px; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/">Dodd</a>
-    <a class="btn" href="#join">Join the beta</a>
-  </header>
+    <nav class="stages" aria-label="Sections">
+      <a href="#traceable">Traceability</a>
+      <a href="#discover">1 Discover</a>
+      <a href="#decide">2 Decide</a>
+      <a href="#monitor">3 Monitor</a>
+    </nav>
+    <a class="btn" href="#join">Get a demo</a>
+  </div>
+</header>
 
-  <div class="kicker">60-second look · real screens from the working product</div>
-  <h1>Research with the receipts attached.</h1>
-  <p class="lede">Dodd is a research terminal for small funds and independent advisers, built on free SEC and government data.
-    Every number links to the filing it came from, so when you or a client ask about a stock, the answer comes with its source.</p>
-
-  <section class="step">
-    <div class="step-head">
-      <div class="num">01</div>
-      <div><h2>Ten years of financials, straight from the filings.</h2></div>
-      <p>Income statement, balance sheet and cash flow, annual, quarterly or trailing twelve months. Click any number to open
-        the line in the 10-K or 10-Q it came from, or ask why it changed.</p>
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">Walkthrough · real screens from the working product</p>
+    <h1>Research faster.<br>Keep the depth.</h1>
+    <p class="lede">Dodd is a research terminal and a research agent for small funds and independent advisers. It speeds up
+      the whole path from finding an idea, to a decision you can stand behind, to keeping watch afterwards. Every number
+      and every sentence traces back to its source, so speed never costs you rigor.</p>
+    <div class="cta">
+      <a class="btn" href="#join">Book a 15-minute demo</a>
+      <a class="btn ghost" href="#join">Join the beta</a>
+      <span class="note">Free during the beta</span>
     </div>
-    <figure>
-      <a href="demo-financials.jpg"><img src="demo-financials.jpg" width="1600" height="822" alt="Dodd's financials screen for Microsoft: ten fiscal years of revenue, margins, operating income, net income and per-share figures, each cell marked as linked to its SEC filing."></a>
-    </figure>
-    <figcaption>FIN · Microsoft income statement, FY17–FY26 and TTM · source: SEC EDGAR XBRL</figcaption>
+
+    <div class="flow" role="list">
+      <a href="#discover" role="listitem"><span class="tag">01</span><b>Discover</b><span>Turn a hunch into a short list, fast.</span></a>
+      <a href="#decide" role="listitem"><span class="tag">02</span><b>Decide</b><span>Go deep on one company without losing a day.</span></a>
+      <a href="#monitor" role="listitem"><span class="tag">03</span><b>Monitor</b><span>Know what changed on your names, every morning.</span></a>
+    </div>
   </section>
 
-  <section class="step">
-    <div class="step-head">
-      <div class="num">02</div>
-      <div><h2>Who owns it, and who's buying.</h2></div>
-      <p>Institutions from 13F filings with quarter-on-quarter changes, 5%+ holders from Schedule 13D/G, and insider
-        trades from Form 4, all on one screen.</p>
+  <!-- TRACEABILITY -->
+  <section class="band" id="traceable">
+    <div class="band-head">
+      <p class="kicker">The cornerstone</p>
+      <h2>Everything is traceable.</h2>
+      <p>Fast research is only useful if you can trust it. In Dodd, nothing appears without its source: you can check any
+        figure or sentence in one keystroke, and the research agent isn't allowed to say anything it can't cite.</p>
     </div>
-    <figure>
-      <a href="demo-ownership.jpg"><img src="demo-ownership.jpg" width="1600" height="1545" alt="Dodd's shareholding screen for Microsoft: institutional ownership, insider holdings, concentration among the largest 13F holders and the ten largest holders with their quarterly changes." loading="lazy"></a>
-    </figure>
-    <figcaption>OWN · Microsoft shareholding · sources: 13F, Schedule 13D/G and Form 4 filings</figcaption>
+    <div class="pillars">
+      <div><b>Every number has a source</b><p>Each figure carries the filing it came from and its as-of date. Press one key to open the exact line in the 10-K or 10-Q.</p></div>
+      <div><b>Every sentence is cited</b><p>Write-ups, summaries and the agent's answers cite the passage behind each sentence. Click the marker to read it in context.</p></div>
+      <div><b>Unsupported claims are removed</b><p>Before you see an answer, sentences that don't match their source are dropped, and numbers that disagree with it are taken out.</p></div>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <span class="tag">AGENT · press A on any screen</span>
+        <h3>A research agent that shows its work.</h3>
+        <p>Ask a question where you are: "What drove the operating margin higher?", "What would break the thesis?", "What
+          changed in the latest filing?". The agent reads the company's filings and results and answers in plain
+          language, citing every sentence.</p>
+        <p class="helps-label">HOW IT HELPS</p>
+        <ul class="helps">
+          <li>Get the "why" behind a number in seconds, not an hour of reading the MD&amp;A.</li>
+          <li>Each claim links to the passage, so you can verify it before it goes in a memo or to a client.</li>
+          <li>It describes; it never tells you what to buy or sell.</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="frame"><a href="demo-agent.jpg"><img src="demo-agent.jpg" width="1600" height="736" alt="Dodd's research agent beside Microsoft's income statement, answering 'What drove Microsoft's operating margin higher in FY26?' in two sentences, each marked with a citation to the 10-Q and 10-K management discussion it came from."></a></div>
+        <figcaption>Analyst agent on Microsoft's financials · answer cites the 10-Q MD&amp;A (Oct 2026) and 10-K Item 7 (Jul 2026)</figcaption>
+      </figure>
+    </div>
   </section>
 
-  <section class="step">
-    <div class="step-head">
-      <div class="num">03</div>
-      <div><h2>Describe a screen in plain English.</h2></div>
-      <p>Type something like "software companies with insider buying in the last 90 days and net cash". Dodd turns it into
-        exact conditions over about 110 metrics, which you can check and edit, including what 13F managers bought or sold.</p>
+  <!-- DISCOVER -->
+  <section class="band" id="discover">
+    <div class="band-head">
+      <p class="kicker">01 · Discover</p>
+      <h2>From a hunch to a short list.</h2>
+      <p>Finding ideas usually means stitching filters, filings and 13F reports together by hand. Dodd lets you describe
+        what you're looking for and gives you a list you can check.</p>
     </div>
-    <figure>
-      <a href="demo-screener.jpg"><img src="demo-screener.jpg" width="1600" height="1033" alt="Dodd's screener: five conditions (return on invested capital above 15%, five-year revenue growth above 7%, free-cash-flow margin above 10%, cash conversion and leverage) narrowing the S&amp;P 500 to 54 companies." loading="lazy"></a>
-    </figure>
-    <figcaption>SCR · a "quality compounders" screen over the S&amp;P 500 · source: SEC filings, trailing twelve months</figcaption>
+
+    <div class="feature">
+      <div class="text">
+        <span class="tag">SCR · Screener</span>
+        <h3>Describe a screen in plain English.</h3>
+        <p>Type "software companies with insider buying in the last 90 days and net cash" or "semiconductor companies
+          Berkshire added to last quarter with margins above 20%". Dodd turns it into exact conditions over about 110
+          metrics, which you can see, check and edit.</p>
+        <p class="helps-label">HOW IT HELPS</p>
+        <ul class="helps">
+          <li>Go from idea to list in seconds instead of building filters field by field.</li>
+          <li>Screen on what managers did, too: 13F buying and selling, 5%+ stakes, insider trades.</li>
+          <li>A funnel shows how many companies each condition removes, so nothing is a black box.</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="frame"><a href="demo-screener.jpg"><img src="demo-screener.jpg" width="1600" height="1033" alt="Dodd's screener with five conditions (return on invested capital above 15%, five-year revenue growth above 7%, free-cash-flow margin above 10%, cash conversion and leverage) narrowing the S&amp;P 500 to 54 companies, with a funnel showing how many each condition removes." loading="lazy"></a></div>
+        <figcaption>SCR · a "quality compounders" screen over the S&amp;P 500 · SEC filings, trailing twelve months</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <span class="tag">DOCS · Document search</span>
+        <h3>Search what every company is saying.</h3>
+        <p>Search 10-K and 10-Q sections, earnings releases, investor presentations and call transcripts at once. Narrow
+          to a section (risk factors, MD&amp;A, business) and see which companies mention a theme, how often, and the exact
+          passage.</p>
+        <p class="helps-label">HOW IT HELPS</p>
+        <ul class="helps">
+          <li>Find every company exposed to a theme (tariffs, pricing power, GLP-1) in one search.</li>
+          <li>Spot when a topic starts showing up more often, quarter by quarter.</li>
+          <li>Ask for a summary of what everyone is saying, with every sentence cited.</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="frame"><a href="demo-docs.jpg"><img src="demo-docs.jpg" width="1600" height="1266" alt="Dodd's document search for 'tariff*' in risk-factor sections: 2,164 documents from 200 companies, a bar chart of mentions by quarter, the companies that mention it most, and highlighted excerpts from recent 10-K and 10-Q risk factors." loading="lazy"></a></div>
+        <figcaption>DOCS · "tariff*" in risk factors across the S&amp;P 500 · 10-K and 10-Q filings</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <span class="tag">IND · Industries</span>
+        <h3>Know the industry before the company.</h3>
+        <p>77 industries and 13 value chains: how each industry makes money, how big it is, its margins and growth, and
+          where each company sits in its value chain.</p>
+        <p class="helps-label">HOW IT HELPS</p>
+        <ul class="helps">
+          <li>Find the next idea next to one you already know: suppliers, customers, competitors.</li>
+          <li>See whether a company's margins are exceptional or just typical for its industry.</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="frame"><a href="demo-industries.jpg"><img src="demo-industries.jpg" width="1600" height="927" alt="Dodd's industries table listing industries by sector with the number of companies, total revenue, operating margin and five-year growth." loading="lazy"></a></div>
+        <figcaption>IND · industries ranked by revenue, with margins and five-year growth · SEC filings</figcaption>
+      </figure>
+    </div>
   </section>
 
+  <!-- DECIDE -->
+  <section class="band" id="decide">
+    <div class="band-head">
+      <p class="kicker">02 · Decide</p>
+      <h2>Go deep on one company, in an afternoon.</h2>
+      <p>Building conviction properly means reading the filings, rebuilding the numbers, checking who owns it and valuing
+        it. Dodd does the gathering and keeps every step checkable, so your time goes into judgement.</p>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <span class="tag">DD · Deep dive</span>
+        <h3>An initiating-coverage report, written from the filings.</h3>
+        <p>A full report on the business: how it makes money, customers, history, products, operations, financial profile,
+          the industry, competition, KPIs to watch, key risks and management. It's written from the company's own filings,
+          and each sentence opens the passage it came from.</p>
+        <p class="helps-label">HOW IT HELPS</p>
+        <ul class="helps">
+          <li>A first read on a new name in minutes, instead of a day with the 10-K.</li>
+          <li>Background knowledge is labelled as such, so you always know what came from the company.</li>
+          <li>Copy it as Markdown or print it for your files.</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="frame"><a href="demo-deepdive.jpg"><img src="demo-deepdive.jpg" width="1600" height="1144" alt="Dodd's deep-dive report on Microsoft: a 13-part table of contents and 'The business at a glance' with bullet points each marked with a citation, above key figures for revenue, growth, margins, ROIC and net debt." loading="lazy"></a></div>
+        <figcaption>DD · Microsoft deep dive, 3,529 words · each marker opens the filing passage</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <span class="tag">FIN · Financials</span>
+        <h3>Ten years of statements, every cell linked.</h3>
+        <p>Income statement, balance sheet, cash flow and about 55 ratios: annual, quarterly or trailing twelve months, up
+          to ten years. Click any number to open the line it came from, or select it to see what drove the change.</p>
+        <p class="helps-label">HOW IT HELPS</p>
+        <ul class="helps">
+          <li>No more copying numbers out of filings into a spreadsheet.</li>
+          <li>Check any figure against the filing in one keystroke.</li>
+          <li>Export to Excel when you want to build your own model.</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="frame"><a href="demo-financials.jpg"><img src="demo-financials.jpg" width="1600" height="822" alt="Dodd's financials screen for Microsoft: ten fiscal years of revenue, margins, operating income, net income and per-share figures, each cell marked as linked to its SEC filing." loading="lazy"></a></div>
+        <figcaption>FIN · Microsoft income statement, FY17–FY26 and TTM · SEC EDGAR XBRL</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <span class="tag">OPS · Operating metrics</span>
+        <h3>The KPIs management reports, with the sentence behind each.</h3>
+        <p>Units, subscribers, cloud growth, same-store sales, backlog: the operating numbers companies give each quarter
+          but that never reach the financial statements. Each one comes with the sentence it was taken from.</p>
+        <p class="helps-label">HOW IT HELPS</p>
+        <ul class="helps">
+          <li>Track the numbers that actually drive the business, quarter by quarter.</li>
+          <li>Every KPI comes with its source sentence, so you know exactly how management defined it.</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="frame"><a href="demo-kpis.jpg"><img src="demo-kpis.jpg" width="1600" height="589" alt="Dodd's operating-metrics table for Microsoft: quarterly KPIs such as Microsoft Cloud revenue growth, commercial remaining performance obligation and Intelligent Cloud revenue, with sparklines." loading="lazy"></a></div>
+        <figcaption>OPS · Microsoft KPIs by quarter, as reported · from 20 results filings</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <span class="tag">PEER · Peers</span>
+        <h3>A peer set you can argue with.</h3>
+        <p>Peers are ranked by how much the businesses actually overlap, with the reason for each and the companies that
+          were left out. Then compare size, growth, margins and returns side by side, and see where the company ranks.</p>
+        <p class="helps-label">HOW IT HELPS</p>
+        <ul class="helps">
+          <li>Skip the "which comps?" debate: the reasons are written down.</li>
+          <li>Add or remove a peer and every chart updates.</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="frame"><a href="demo-peers.jpg"><img src="demo-peers.jpg" width="1600" height="1112" alt="Dodd's peer comparison for Microsoft: direct competitors, same-business-model and adjacent peers, and a table comparing growth, margins and returns, with Microsoft's rank on each." loading="lazy"></a></div>
+        <figcaption>PEER · Microsoft against 10 peers chosen from 40 candidates · trailing twelve months from SEC filings</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <span class="tag">OWN · Shareholding</span>
+        <h3>Who owns it, and who's buying.</h3>
+        <p>Institutions from 13F filings with quarter-on-quarter changes, the biggest buyers and sellers, holders above 5%
+          from Schedule 13D/G, and two years of insider trades from Form 4, with 10b5-1 plan trades marked.</p>
+        <p class="helps-label">HOW IT HELPS</p>
+        <ul class="helps">
+          <li>See in one screen whether smart money is adding or leaving.</li>
+          <li>Tell real insider conviction apart from pre-planned selling.</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="frame"><a href="demo-ownership.jpg"><img src="demo-ownership.jpg" width="1600" height="1545" alt="Dodd's shareholding screen for Microsoft: institutional ownership, insider holdings, concentration among the largest 13F holders and the ten largest holders with their quarterly changes." loading="lazy"></a></div>
+        <figcaption>OWN · Microsoft shareholding · 13F, Schedule 13D/G and Form 4 filings</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <span class="tag">VAL · Valuation</span>
+        <h3>Valuation the way Aswath Damodaran does it.</h3>
+        <p>His DCF model, with every input starting at a cited default: the rule, the evidence, and his industry data.
+          Changing an input asks for your reason, and his sanity checks run on every change. Alongside it: a Monte Carlo
+          simulation, a reverse DCF (what growth is the price assuming?), relative value, sum of the parts, and a
+          one-page committee sheet.</p>
+        <p class="helps-label">HOW IT HELPS</p>
+        <ul class="helps">
+          <li>A defensible valuation in an hour, with every assumption explained.</li>
+          <li>The checks catch the mistakes that usually slip into a spreadsheet DCF.</li>
+          <li>Print the committee sheet for your investment meeting, or export to Excel.</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="frame"><a href="demo-dcf.jpg"><img src="demo-dcf.jpg" width="1600" height="1113" alt="Dodd's DCF for Microsoft: a ten-year table of revenue growth, margins, taxes, reinvestment, free cash flow, cost of capital and present value, above Damodaran's checks and the bridge from operations to value per share." loading="lazy"></a></div>
+        <figcaption>VAL · Microsoft DCF, year by year, with Damodaran's checks · inputs cited to filings and his industry data</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- MONITOR -->
+  <section class="band" id="monitor">
+    <div class="band-head">
+      <p class="kicker">03 · Monitor</p>
+      <h2>Keep watching, without the noise.</h2>
+      <p>A decision isn't the end. Dodd keeps track of your names, so you notice what matters the morning it happens,
+        not at the next quarterly review.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">HOME · Morning briefing</span>
+        <h3>Since you last looked.</h3>
+        <p>For every name you follow: what moved, what they filed and what made the news since your last visit, ranked so
+          the important things come first. Plus the day's economic releases and earnings.</p>
+        <ul class="helps">
+          <li>Start the day knowing exactly what changed, in five minutes.</li>
+          <li>Each item links to its filing or story.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Alerts</span>
+        <h3>Be told, don't go looking.</h3>
+        <p>Press ! on anything to set an alert. Save a screen and hear when companies enter or leave it. Save a document
+          search, such as a risk you care about, and new filings that match land in your digest.</p>
+        <ul class="helps">
+          <li>Your screens and themes keep working after you close them.</li>
+          <li>Snooze, mark done or add a reminder, right from the briefing.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Agent · on HOME</span>
+        <h3>"What moved my names overnight?"</h3>
+        <p>Ask the agent about your watchlist and the day's agenda. Like everywhere else, each sentence cites its source.</p>
+        <ul class="helps">
+          <li>A cited catch-up on your portfolio before the open.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Notes &amp; watchlist</span>
+        <h3>Your thinking, next to the evidence.</h3>
+        <p>Press n to keep a note on any company. Your notes sit next to the name in your watchlist and briefing, beside
+          what's new.</p>
+        <ul class="helps">
+          <li>Read your original thesis against what just changed.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <section class="band">
+    <div class="band-head">
+      <h2>Built for small teams.</h2>
+    </div>
+    <div class="facts">
+      <div><b>Official data</b><p>SEC EDGAR filings and XBRL, 13F, 13D/G and Form 4, Treasury, FRED, BLS, BEA and other public sources.</p></div>
+      <div><b>No five-figure seat</b><p>Institutional-grade research without an institutional terminal bill per analyst.</p></div>
+      <div><b>Keyboard-first</b><p>Press / and type a ticker and a function (MSFT FIN). Dense screens, short codes, no menu hunting.</p></div>
+      <div><b>Never advice</b><p>Dodd describes and cites. It never recommends trades; the decision stays yours.</p></div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
   <section class="join" id="join">
     <div>
-      <h2>Free during the beta.</h2>
-      <p style="margin:0;color:#222">Leave your email and I'll send access when the beta opens. All I ask in return is honest
-        feedback once you've tried it. If you got here from my email, replying "in" works too.</p>
-      <p class="note" style="margin-top:12px">Mihir, founder · mihir@doddnow.com</p>
+      <h2>See it on a company you follow.</h2>
+      <p>I'm Mihir, the founder. In 15 minutes I'll walk you through Dodd on a name you actually own or are looking at,
+        from screen to decision to monitoring. You'll get a spot in the beta, free; all I ask is honest feedback once
+        you've tried it.</p>
+      <p>Leave your email and I'll reply to set a time. If you got here from my email, just reply to it.</p>
+      <p class="note">mihir@doddnow.com · the beta is early: some screens and data sources are still being cleared for
+        outside users.</p>
     </div>
     <form id="wl" novalidate>
       <div class="row">
         <span aria-hidden="true">›</span>
         <input type="email" id="email" name="email" placeholder="you@firm.com" autocomplete="email" aria-label="Work email" required>
-        <button class="btn" type="submit" id="go">Join</button>
+        <button class="btn" type="submit" id="go">Send</button>
       </div>
       <div class="roles" role="radiogroup" aria-label="Which describes you?">
         <label><input type="radio" name="role" value="Independent adviser (RIA)"> Independent adviser (RIA)</label>
@@ -136,9 +470,10 @@
         <label><input type="radio" name="role" value="Independent investor"> Independent investor</label>
         <label><input type="radio" name="role" value="Other"> Other</label>
       </div>
+      <label class="checkline"><input type="checkbox" id="wantdemo" checked> I'd like a 15-minute demo</label>
       <input class="hp" type="text" id="hp" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
-      <p class="note">We only use your email to send access. No spam, no sharing.</p>
+      <p class="note">We only use your email to arrange the demo and send beta access. No spam, no sharing.</p>
     </form>
   </section>
 
@@ -146,7 +481,7 @@
     <span>Dodd · research tool, not investment advice</span>
     <span>Screens captured December 2026 from the working product</span>
   </footer>
-</div>
+</main>
 
 <script>
 (function () {
@@ -154,33 +489,33 @@
   var form = document.getElementById("wl"), msg = document.getElementById("msg"), go = document.getElementById("go");
   var sending = false;
   function say(text, cls) { msg.textContent = text; msg.className = "msg" + (cls ? " " + cls : ""); }
-  function done() {
-    form.querySelector(".row").style.display = "none";
-    form.querySelector(".roles").style.display = "none";
-    say("● Added to the waitlist. I'll email you when your access is ready.", "ok");
+  function done(demo) {
+    ["row", "roles", "checkline"].forEach(function (c) { var el = form.querySelector("." + c); if (el) el.style.display = "none"; });
+    say(demo ? "● Thanks. I'll email you to set up a time for the demo." : "● Added to the beta list. I'll email you when your access is ready.", "ok");
   }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (sending) return;
     var email = document.getElementById("email").value.trim();
     var roleEl = form.querySelector("input[name=role]:checked");
+    var demo = document.getElementById("wantdemo").checked;
     var hp = document.getElementById("hp").value;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say("Enter a valid email address.", "err");
     if (!roleEl) return say("Pick the option that describes you.", "err");
-    if (hp) return done();
+    if (hp) return done(demo);
     sending = true; go.disabled = true; say("Sending…");
     var ctl = typeof AbortController === "function" ? new AbortController() : null;
     var timer = ctl && setTimeout(function () { ctl.abort(); }, 15000);
-    function fail() { sending = false; go.disabled = false; say("Couldn't save your signup. Try again, or email mihir@doddnow.com.", "err"); }
+    function fail() { sending = false; go.disabled = false; say("Couldn't save that. Try again, or email mihir@doddnow.com.", "err"); }
     fetch(URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ email: email, role: roleEl.value, hp: hp, ts: new Date().toISOString(),
+      body: JSON.stringify({ email: email, role: roleEl.value + (demo ? " · wants demo" : ""), hp: hp, ts: new Date().toISOString(),
                              referrer: document.referrer || "", page: location.href, ua: navigator.userAgent }),
       signal: ctl ? ctl.signal : undefined
     })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { if (j && j.ok) done(); else fail(); })
+      .then(function (j) { if (j && j.ok) done(demo); else fail(); })
       .catch(fail)
       .finally(function () { if (timer) clearTimeout(timer); });
   });
